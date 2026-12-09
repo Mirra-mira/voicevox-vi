@@ -7,6 +7,7 @@ import type {
 import { convertAudioQueryFromEditorToEngine } from "./proxy";
 import { generateTempUniqueId } from "./utility";
 import { ensureNotNullish, type Brand } from "@/type/utility";
+import { t } from "@/i18n";
 
 export async function generateLabFromAudioQuery(
   audioQuery: EditorAudioQuery,
@@ -106,7 +107,7 @@ export function isMorphable(
 
 export class NotMorphableError extends Error {
   constructor() {
-    super("モーフィングの設定が無効です。");
+    super(t("store.notMorphable"));
   }
 }
 

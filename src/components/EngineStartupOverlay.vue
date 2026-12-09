@@ -2,7 +2,7 @@
   <!-- TODO: 複数エンジン対応 -->
   <!-- TODO: allEngineStateが "ERROR" のときエラーになったエンジンを探してトーストで案内 -->
   <div v-if="allEngineState === 'FAILED_STARTING'" class="waiting-engine">
-    <div>エンジンの起動に失敗しました。エンジンの再起動をお試しください。</div>
+    <div>{{ t("engineStartup.failed") }}</div>
   </div>
   <div
     v-else-if="
@@ -15,23 +15,25 @@
       <div class="q-mt-xs">
         {{
           allEngineState === "STARTING"
-            ? "エンジン起動中・・・"
-            : "データ準備中・・・"
+            ? t("engineStartup.starting")
+            : t("engineStartup.preparing")
         }}
       </div>
 
       <template v-if="isEngineWaitingLong">
         <QSeparator spaced />
-        エンジン起動に時間がかかっています。<br />
+        {{ t("engineStartup.takingLong") }}<br />
         <QBtn
           v-if="isMultipleEngine"
           outline
           :disable="reloadingLocked"
           @click="reloadAppWithMultiEngineOffMode"
         >
-          マルチエンジンをオフにして再読み込みする</QBtn
+          {{ t("engineStartup.reloadWithoutMultiEngine") }}</QBtn
         >
-        <QBtn v-else outline @click="openQa">Q&Aを見る</QBtn>
+        <QBtn v-else outline @click="openQa">{{
+          t("engineStartup.openQa")
+        }}</QBtn>
       </template>
     </div>
   </div>
@@ -40,6 +42,7 @@
 import { computed, ref, watch } from "vue";
 import { useStore } from "@/store";
 import type { EngineState } from "@/store/type";
+import { t } from "@/i18n";
 
 const store = useStore();
 const props = defineProps<{

@@ -13,6 +13,7 @@ import type {
 import type { DotNotationDispatch } from "@/store/vuex";
 import { withProgress } from "@/store/ui";
 import { errorToMessage } from "@/helpers/errorHelper";
+import { t } from "@/i18n";
 
 type MediaType = "audio" | "text" | "project" | "label";
 
@@ -60,7 +61,7 @@ export type NotifyAndNotShowAgainButtonOption = {
 
 /** メッセージを知らせるダイアログ */
 export const showMessageDialog = async (options: MessageDialogOptions) => {
-  options.ok ??= "閉じる";
+  options.ok ??= t("common.close");
 
   const { promise, resolve } = Promise.withResolvers<void>();
   Dialog.create({
@@ -98,7 +99,7 @@ export const showErrorDialog = async (title: string, e: unknown) => {
 
 /** 続行することが望まれそうな場合の質問ダイアログ */
 export const showConfirmDialog = async (options: ConfirmDialogOptions) => {
-  options.cancel ??= "キャンセル";
+  options.cancel ??= t("common.cancel");
 
   const { promise, resolve } = Promise.withResolvers<number>();
   Dialog.create({
@@ -124,7 +125,7 @@ export const showConfirmDialog = async (options: ConfirmDialogOptions) => {
 
 /** キャンセルすることが望まれそうな場合の質問ダイアログ */
 export const showWarningDialog = async (options: WarningDialogOptions) => {
-  options.cancel ??= "キャンセル";
+  options.cancel ??= t("common.cancel");
 
   const { promise, resolve } = Promise.withResolvers<number>();
   Dialog.create({
@@ -307,13 +308,13 @@ const showWriteSuccessNotify = ({
   actions: DotNotationDispatch<AllActions>;
 }): void => {
   const mediaTypeNames: Record<MediaType, string> = {
-    audio: "音声",
-    text: "テキスト",
-    project: "プロジェクト",
-    label: "labファイル",
+    audio: t("dialog.mediaAudio"),
+    text: t("dialog.mediaText"),
+    project: t("dialog.mediaProject"),
+    label: t("dialog.mediaLabel"),
   };
   void actions.SHOW_NOTIFY_AND_NOT_SHOW_AGAIN_BUTTON({
-    message: `${mediaTypeNames[mediaType]}を書き出しました`,
+    message: t("dialog.exported", { media: mediaTypeNames[mediaType] }),
     tipName: "notifyOnGenerate",
   });
 };
@@ -331,23 +332,19 @@ const showWriteErrorDialog = ({
   if (mediaType === "text") {
     // テキスト書き出し時のエラーを出力
     void actions.SHOW_ALERT_DIALOG({
-      title: "テキストの書き出しに失敗しました。",
-      message:
-        "書き込みエラーによって失敗しました。空き容量があることや、書き込み権限があることをご確認ください。",
+      title: t("dialog.textExportFailedTitle"),
+      message: t("dialog.textExportFailedMessage"),
     });
   } else {
     const defaultErrorMessages: Partial<Record<SaveResult, string>> = {
-      WRITE_ERROR:
-        "何らかの理由で書き出しに失敗しました。ログを参照してください。",
-      ENGINE_ERROR:
-        "エンジンのエラーによって失敗しました。エンジンの再起動をお試しください。",
-      UNKNOWN_ERROR:
-        "何らかの理由で書き出しに失敗しました。ログを参照してください。",
+      WRITE_ERROR: t("dialog.exportFailedUnknown"),
+      ENGINE_ERROR: t("dialog.exportFailedEngine"),
+      UNKNOWN_ERROR: t("dialog.exportFailedUnknown"),
     };
 
     // 音声書き出し時のエラーを出力
     void actions.SHOW_ALERT_DIALOG({
-      title: "書き出しに失敗しました。",
+      title: t("dialog.exportFailedTitle"),
       message: result.errorMessage ?? defaultErrorMessages[result.result] ?? "",
     });
   }
@@ -393,7 +390,7 @@ export const showNotifyAndNotShowAgainButton = (
     timeout: NOTIFY_TIMEOUT,
     actions: [
       {
-        label: "今後このメッセージを表示しない",
+        label: t("common.dontShowAgain"),
         textColor: "toast-button-display" + suffix,
         handler: () => {
           void actions.SET_CONFIRMED_TIP({
@@ -404,7 +401,7 @@ export const showNotifyAndNotShowAgainButton = (
         },
       },
       {
-        label: "閉じる",
+        label: t("common.close"),
         color: "toast-button-display" + suffix,
       },
     ],

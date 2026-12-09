@@ -143,6 +143,7 @@ import type {
 } from "@/domain/project/type";
 import { noteSchema } from "@/domain/project/schema";
 import { toEditorTrack } from "@/infrastructures/projectFile/conversion";
+import { t } from "@/i18n";
 
 const logger = createLogger("store/song");
 
@@ -2065,8 +2066,8 @@ export const songStore = createPartialStore<SongStoreTypes>({
       } catch (error) {
         logger.error("Failed to resume AudioContext.", error);
         void showAlertDialog({
-          title: "エラー",
-          message: "音声の再生を開始できませんでした",
+          title: t("common.error"),
+          message: t("store.playFailed"),
         });
         return;
       }
@@ -2135,8 +2136,8 @@ export const songStore = createPartialStore<SongStoreTypes>({
       } catch (error) {
         logger.error("Failed to resume AudioContext.", error);
         void showAlertDialog({
-          title: "エラー",
-          message: "音声の再生を開始できませんでした",
+          title: t("common.error"),
+          message: t("store.playFailed"),
         });
         return;
       }
@@ -2592,8 +2593,8 @@ export const songStore = createPartialStore<SongStoreTypes>({
             filePath = path.join(state.savingSetting.fixedExportDir, fileName);
           } else {
             filePath ??= await window.backend.showSaveFileDialog({
-              title: "音声を保存",
-              name: "WAV ファイル",
+              title: t("store.saveAudioTitle"),
+              name: t("common.wavFile"),
               extensions: ["wav"],
               defaultPath: fileName,
             });
@@ -2670,7 +2671,7 @@ export const songStore = createPartialStore<SongStoreTypes>({
             dirPath = state.savingSetting.fixedExportDir;
           } else {
             dirPath ??= await window.backend.showSaveDirectoryDialog({
-              title: "音声を保存",
+              title: t("store.saveAudioTitle"),
             });
           }
           if (!dirPath) {
@@ -2804,7 +2805,7 @@ export const songStore = createPartialStore<SongStoreTypes>({
           } else {
             // 保存先が固定されていない場合、保存先のディレクトリを選択するダイアログを表示する
             dirPath ??= await window.backend.showSaveDirectoryDialog({
-              title: "labファイルを保存",
+              title: t("store.saveLabTitle"),
             });
           }
           // ディレクトリが選択されなかった（キャンセルされた）場合は、全トラックをキャンセル扱いとして処理を中断する
@@ -2970,7 +2971,7 @@ export const songStore = createPartialStore<SongStoreTypes>({
                   path: filePath,
                   errorMessage:
                     (e instanceof Error ? e.message : String(e)) ||
-                    "不明なエラーが発生しました。",
+                    t("common.unknownError"),
                 });
                 break; // 想定外のエラーなので書き出しを中断
               }
@@ -3074,7 +3075,7 @@ export const songStore = createPartialStore<SongStoreTypes>({
           path: filePath,
           errorMessage:
             (e instanceof Error ? e.message : String(e)) ||
-            "不明なエラーが発生しました。",
+            t("common.unknownError"),
         };
       }
 
@@ -3413,7 +3414,7 @@ export const songStore = createPartialStore<SongStoreTypes>({
         // 複数トラックかつ複数ファイルの形式はディレクトリに書き出す
         if (state.trackOrder.length > 1 && isMultiFileProjectFormat(fileType)) {
           const dirPath = await window.backend.showSaveDirectoryDialog({
-            title: "プロジェクトを書き出し",
+            title: t("store.exportProjectTitle"),
           });
           if (!dirPath) {
             return { result: "CANCELED", path: "" };
@@ -3459,7 +3460,7 @@ export const songStore = createPartialStore<SongStoreTypes>({
           }
 
           let filePath = await window.backend.showSaveFileDialog({
-            title: "プロジェクトを書き出し",
+            title: t("store.exportProjectTitle"),
             name: fileTypeLabel,
             extensions: [extension],
             defaultPath: fileBaseName,
@@ -3928,7 +3929,7 @@ export const songCommandStore = transformCommandStore(
         const newTrack = cloneWithUnwrapProxy(sourceTrack);
 
         const newTrackId = TrackId(uuid4());
-        newTrack.name = `${newTrack.name} - コピー`;
+        newTrack.name = t("store.trackCopySuffix", { name: newTrack.name });
         // NOTE: ソロ、ミュート状態も複製元から引き継ぐ
 
         // ノートIDを新しく振り直し、音素タイミング編集データを対応させる

@@ -2,6 +2,7 @@ import type { StorePlugins } from "./vuex";
 import { showAlertDialog } from "@/components/Dialog/Dialog";
 import { createLogger } from "@/helpers/log";
 import { Mutex } from "@/helpers/mutex";
+import { t } from "@/i18n";
 
 const logger = createLogger("store/audioContext");
 const context = window.AudioContext ? new AudioContext() : undefined;
@@ -31,8 +32,8 @@ export const audioContextStorePlugins: StorePlugins = [
         } catch (error) {
           logger.error("Failed to set AudioContext sinkId.", error);
           void showAlertDialog({
-            title: "エラー",
-            message: "再生デバイスが見つかりません",
+            title: t("common.error"),
+            message: t("store.audioDeviceNotFound"),
           });
         }
       },

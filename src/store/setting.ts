@@ -18,6 +18,7 @@ import {
 } from "@/type/preload";
 import type { IsEqual } from "@/type/utility";
 import type { HotkeySettingType } from "@/domain/hotkeyAction";
+import { t } from "@/i18n";
 
 export const settingStoreState: SettingStoreState = {
   openedEditor: undefined,
@@ -378,7 +379,7 @@ export const settingStore = createPartialStore<SettingStoreTypes>({
       async ({ state, actions }, { useGpu, engineId }) => {
         // 対応するGPUがない場合に変更を続行するか問う
         if (useGpu) {
-          showLoadingScreen({ message: "GPUデバイスを確認中です" });
+          showLoadingScreen({ message: t("store.checkingGpu") });
 
           const isAvailableGPUMode = await window.backend.isAvailableGPUMode();
 
@@ -387,11 +388,9 @@ export const settingStore = createPartialStore<SettingStoreTypes>({
           if (!isAvailableGPUMode) {
             const result = await showQuestionDialog({
               type: "warning",
-              title: "対応するGPUデバイスが見つかりません",
-              message:
-                "GPUモードの利用には対応するGPUデバイスが必要です。\n" +
-                "このままGPUモードに変更するとエンジンエラーが発生する可能性があります。本当に変更しますか？",
-              buttons: ["変更しない", "変更する"],
+              title: t("store.noGpuTitle"),
+              message: t("store.noGpuMessage"),
+              buttons: [t("store.dontChange"), t("store.change")],
               cancel: 0,
             });
             if (result == 0) {
@@ -401,7 +400,7 @@ export const settingStore = createPartialStore<SettingStoreTypes>({
         }
 
         showLoadingScreen({
-          message: "起動モードを変更中です",
+          message: t("store.changingMode"),
         });
 
         void actions.SET_ENGINE_SETTING({
@@ -418,9 +417,8 @@ export const settingStore = createPartialStore<SettingStoreTypes>({
         // FIXME: useGpu設定を保存してからエンジン起動を試すのではなく、逆にしたい
         if (!result.success && useGpu) {
           await showAlertDialog({
-            title: "GPUモードに変更できませんでした",
-            message:
-              "GPUモードでエンジンを起動できなかったためCPUモードに戻します",
+            title: t("store.gpuFailedTitle"),
+            message: t("store.gpuFailedMessage"),
           });
           await actions.CHANGE_USE_GPU({ useGpu: false, engineId });
           return;

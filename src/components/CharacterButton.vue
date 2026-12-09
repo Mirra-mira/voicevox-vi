@@ -35,17 +35,17 @@
           v-if="selectedStyleInfo == undefined && !emptiable"
           class="warning-item row no-wrap items-center"
         >
-          <span class="text-warning vertical-middle"
-            >有効なスタイルが選択されていません</span
-          >
+          <span class="text-warning vertical-middle">{{
+            t("character.noValidStyle")
+          }}</span>
         </QItem>
         <QItem
           v-if="characterInfos.length === 0"
           class="warning-item row no-wrap items-center"
         >
-          <span class="text-warning vertical-middle"
-            >選択可能なスタイルがありません</span
-          >
+          <span class="text-warning vertical-middle">{{
+            t("character.noSelectableStyle")
+          }}</span>
         </QItem>
         <QItem v-if="emptiable" class="to-unselect-item q-pa-none">
           <QBtn
@@ -56,7 +56,7 @@
             :class="selectedCharacter == undefined && 'selected-background'"
             @click="$emit('update:selectedVoice', undefined)"
           >
-            <span>選択解除</span>
+            <span>{{ t("character.unselect") }}</span>
           </QBtn>
         </QItem>
         <QItem
@@ -113,7 +113,11 @@
                   subMenuOpenFlags[characterIndex] && 'selected-background'
                 "
                 role="application"
-                :aria-label="`${characterInfo.metas.speakerName}のスタイル、マウスオーバーするか、右矢印キーを押してスタイル選択を表示できます`"
+                :aria-label="
+                  t('character.styleMenuAria', {
+                    name: characterInfo.metas.speakerName,
+                  })
+                "
                 tabindex="0"
                 @mouseover="reassignSubMenuOpen(characterIndex)"
                 @mouseleave="reassignSubMenuOpen.cancel()"
@@ -200,6 +204,7 @@ import type { CharacterInfo, SpeakerId, Voice } from "@/type/preload";
 import { formatCharacterStyleName } from "@/store/utility";
 import { getDefaultStyle } from "@/domain/talk";
 import { useEngineIcons } from "@/composables/useEngineIcons";
+import { t } from "@/i18n";
 
 const props = withDefaults(
   defineProps<{
@@ -247,7 +252,7 @@ const selectedCharacter = computed(() => {
 
 const selectedVoiceInfoText = computed(() => {
   if (!selectedCharacter.value) {
-    return "キャラクター未選択";
+    return t("character.notSelected");
   }
 
   const speakerName = selectedCharacter.value.metas.speakerName;
@@ -259,9 +264,8 @@ const selectedVoiceInfoText = computed(() => {
   return formatCharacterStyleName(speakerName, styleName);
 });
 
-const characterButtonAriaLabel = computed(
-  () =>
-    `キャラクターとスタイルを変更、現在のキャラクターとスタイルは${selectedVoiceInfoText.value}`,
+const characterButtonAriaLabel = computed(() =>
+  t("character.buttonAria", { current: selectedVoiceInfoText.value }),
 );
 
 const isSelectedItem = (characterInfo: CharacterInfo) =>

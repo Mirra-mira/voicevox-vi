@@ -15,6 +15,7 @@ import { ensureNotNullish } from "@/type/utility";
 import { AbortableMutex } from "@/helpers/abortableMutex";
 import { WavStream } from "@/domain/wavStream";
 import { DisposableTimeout } from "@/helpers/disposableTimeout";
+import { t } from "@/i18n";
 
 /**
  * WavStreamを再生する。
@@ -322,8 +323,7 @@ export const audioPlayerStore = createPartialStore<AudioPlayerStoreTypes>({
           ) {
             delayNotified = true;
             void actions.SHOW_NOTIFY_AND_NOT_SHOW_AGAIN_BUTTON({
-              message:
-                "音声が途切れる場合は設定の「ストリーミング再生」を「安定」に変更してください",
+              message: t("store.streamingUnstable"),
               icon: "warning",
               tipName: "streamingUnrecommended",
             });

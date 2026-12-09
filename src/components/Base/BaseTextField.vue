@@ -31,26 +31,26 @@
 
     <template #menu>
       <BaseContextMenuItem
-        label="切り取り"
+        :label="t('menu.cut')"
         shortcut="Ctrl+X"
         :disabled="disabled || readonly || !isTextSelected"
         @select="cut"
       />
       <BaseContextMenuItem
-        label="コピー"
+        :label="t('menu.copy')"
         shortcut="Ctrl+C"
         :disabled="disabled || !isTextSelected"
         @select="copy"
       />
       <BaseContextMenuItem
-        label="貼り付け"
+        :label="t('menu.paste')"
         shortcut="Ctrl+V"
         :disabled="disabled || readonly"
         @select="paste"
       />
       <BaseContextMenuSeparator />
       <BaseContextMenuItem
-        label="すべて選択"
+        :label="t('menu.selectAll')"
         shortcut="Ctrl+A"
         :disabled="disabled || readonly"
         @select="selectAll"
@@ -66,6 +66,7 @@ import { computed, nextTick, ref, useSlots, useTemplateRef, watch } from "vue";
 import BaseContextMenu from "./BaseContextMenu.vue";
 import BaseContextMenuItem from "./BaseContextMenuItem.vue";
 import BaseContextMenuSeparator from "./BaseContextMenuSeparator.vue";
+import { t } from "@/i18n";
 
 defineProps<{
   placeholder?: string;

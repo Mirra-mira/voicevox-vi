@@ -741,7 +741,12 @@ const availableThemeNameComputed = computed(() => {
   return [...store.state.availableThemes]
     .sort((a, b) => a.order - b.order)
     .map((theme) => {
-      return { label: theme.displayName, value: theme.name };
+      // Theme có sẵn (Default/Dark) thì lấy tên theo ngôn ngữ, theme khác giữ nguyên displayName
+      const label =
+        theme.name === "Default" || theme.name === "Dark"
+          ? t(`theme.${theme.name}`)
+          : theme.displayName;
+      return { label, value: theme.name };
     });
 });
 

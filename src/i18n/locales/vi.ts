@@ -324,4 +324,121 @@ export const vi: MessageSchema = {
     IMPORT_TEXT: "Nhập văn bản",
     EMPTY: "Khoảng trống",
   },
+
+  // ===== Chữ dùng chung =====
+  common: {
+    close: "Đóng",
+    cancel: "Hủy",
+    ok: "OK",
+    detail: "Chi tiết: {message}",
+    dontShowAgain: "Không hiện lại thông báo này",
+    error: "Lỗi",
+    unknownError: "Đã xảy ra lỗi không xác định.",
+    errorOccurred: "Đã xảy ra lỗi.",
+    yes: "Có",
+    no: "Không",
+    wavFile: "File WAV",
+    textFile: "File văn bản",
+  },
+
+  // ===== Hộp thoại / thông báo dùng chung =====
+  dialog: {
+    mediaAudio: "Âm thanh",
+    mediaText: "Văn bản",
+    mediaProject: "Dự án",
+    mediaLabel: "File lab",
+    exported: "Đã xuất {media}",
+    textExportFailedTitle: "Xuất văn bản thất bại.",
+    textExportFailedMessage:
+      "Thất bại do lỗi ghi file. Hãy kiểm tra dung lượng trống và quyền ghi.",
+    exportFailedUnknown: "Xuất thất bại vì lý do không xác định. Hãy xem log.",
+    exportFailedEngine: "Thất bại do lỗi engine. Hãy thử khởi động lại engine.",
+    exportFailedTitle: "Xuất thất bại.",
+    saveAllResultTitle: "Kết quả xuất âm thanh",
+    writeErrorCount: "{count} mục thất bại do lỗi ghi file",
+    engineErrorCount: "{count} mục thất bại do lỗi engine",
+    successCount: "{count} mục thành công",
+  },
+
+  // ===== Màn hình chờ khởi động engine =====
+  engineStartup: {
+    failed: "Khởi động engine thất bại. Hãy thử khởi động lại engine.",
+    starting: "Đang khởi động engine...",
+    preparing: "Đang chuẩn bị dữ liệu...",
+    takingLong: "Engine đang khởi động lâu hơn bình thường.",
+    reloadWithoutMultiEngine: "Tắt đa engine và tải lại",
+    openQa: "Xem Hỏi & Đáp",
+  },
+
+  // ===== Nút chọn nhân vật =====
+  character: {
+    noValidStyle: "Chưa chọn kiểu giọng hợp lệ",
+    noSelectableStyle: "Không có kiểu giọng nào để chọn",
+    unselect: "Bỏ chọn",
+    styleMenuAria:
+      "Kiểu giọng của {name}: rê chuột hoặc nhấn phím mũi tên phải để hiện danh sách kiểu giọng",
+    notSelected: "Chưa chọn nhân vật",
+    buttonAria: "Đổi nhân vật và kiểu giọng, hiện tại là {current}",
+  },
+
+  // ===== Lỗi ghi file =====
+  fileError: {
+    noSpace: "Không đủ dung lượng trống.",
+    noPermission: "Không có quyền truy cập file.",
+    busy: "File đang được mở ở chương trình khác.",
+    notFound: "Không tìm thấy file hoặc thư mục được chỉ định.",
+    unknown: "Thất bại vì lý do không xác định. {message}",
+  },
+
+  // ===== Tên theme (key = theme.name) =====
+  theme: {
+    Default: "Mặc định",
+    Dark: "Tối",
+  },
+
+  // ===== Thông báo / hộp thoại từ store =====
+  store: {
+    saveAudioTitle: "Lưu âm thanh",
+    saveConnectedAudioTitle: "Lưu gộp tất cả âm thanh",
+    saveConnectedTextTitle: "Lưu gộp tất cả văn bản thành file văn bản",
+    changeVoiceFailed: "Đổi giọng thất bại:",
+    importTextTitle: "Nhập lời thoại",
+    audioDeviceNotFound: "Không tìm thấy thiết bị phát",
+    notMorphable: "Thiết lập morphing không hợp lệ.",
+    streamingUnstable:
+      'Nếu âm thanh bị ngắt quãng, hãy đổi "Phát trực tuyến (streaming)" trong Cài đặt sang "Ổn định"',
+    newerProjectTitle: "Tệp dự án được tạo bằng phiên bản VOICEVOX mới hơn",
+    newerProjectMessage:
+      "Tệp dự án này được tạo bằng phiên bản VOICEVOX mới hơn nên một số chức năng có thể không hoạt động đúng. Tiếp tục mở?",
+    selectProjectFileTitle: "Chọn tệp dự án",
+    loadDiscardsCurrent: "Mở dự án khác sẽ bỏ dự án hiện tại.",
+    projectFileNotFound:
+      "Không tìm thấy tệp dự án. Tệp có thể đã bị di chuyển hoặc xóa.",
+    invalidFileFormat: "Định dạng tệp không đúng.",
+    loadProjectFailed: "Mở tệp dự án thất bại.",
+    saveTitle: "Lưu",
+    projectSwitched: "Dự án đang chỉnh sửa đã chuyển sang {filePath}.",
+    unsavedChanges: "Dự án có thay đổi chưa được lưu.",
+    saveProjectQuestion: "Lưu dự án?",
+    discard: "Bỏ thay đổi",
+    save: "Lưu",
+    saveProjectFileTitle: "Lưu tệp dự án",
+    saveProjectFailed: "Lưu tệp dự án thất bại",
+    checkingGpu: "Đang kiểm tra GPU",
+    noGpuTitle: "Không tìm thấy GPU tương thích",
+    noGpuMessage:
+      "Chế độ GPU cần có GPU tương thích.\nNếu vẫn chuyển sang chế độ GPU, engine có thể bị lỗi. Bạn có chắc muốn chuyển?",
+    dontChange: "Không đổi",
+    change: "Đổi",
+    changingMode: "Đang đổi chế độ khởi động",
+    gpuFailedTitle: "Không thể chuyển sang chế độ GPU",
+    gpuFailedMessage:
+      "Không khởi động được engine ở chế độ GPU nên sẽ quay lại chế độ CPU",
+    playFailed: "Không thể bắt đầu phát âm thanh",
+    saveLabTitle: "Lưu file lab",
+    exportProjectTitle: "Xuất dự án",
+    trackCopySuffix: "{name} - Bản sao",
+    noAudioCellSelectedTitle: "Chưa chọn ô văn bản",
+    noAudioCellSelectedMessage: "Hãy chọn ô văn bản muốn xuất âm thanh.",
+  },
 };

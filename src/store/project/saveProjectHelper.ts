@@ -5,6 +5,7 @@ import type { LatestProjectType } from "@/infrastructures/projectFile/type";
 import { DisplayableError } from "@/helpers/errorHelper";
 import { ResultError } from "@/type/result";
 import { toProjectFileTrack } from "@/infrastructures/projectFile/conversion";
+import { t } from "@/i18n";
 
 export async function promptProjectSaveFilePath(
   context: ActionContext,
@@ -12,7 +13,7 @@ export async function promptProjectSaveFilePath(
   const defaultPath = `${context.getters.DEFAULT_PROJECT_FILE_BASE_NAME}.vvproj`;
 
   return await window.backend.showSaveFileDialog({
-    title: "プロジェクトファイルの保存",
+    title: t("store.saveProjectFileTitle"),
     name: "VOICEVOX Project file",
     extensions: ["vvproj"],
     defaultPath,
@@ -76,7 +77,7 @@ export async function executeWritePromiseOrDialog(
     return true;
   } catch (e) {
     window.backend.logError(e);
-    await showErrorDialog("プロジェクトファイルの保存に失敗しました", e);
+    await showErrorDialog(t("store.saveProjectFailed"), e);
     return false;
   }
 }

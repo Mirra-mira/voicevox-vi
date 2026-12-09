@@ -1,4 +1,5 @@
 import type { ResultError } from "@/type/result";
+import { t } from "@/i18n";
 
 /** ファイル書き込み時のエラーメッセージを生成する */
 // instanceof ResultErrorで生まれるResultError<any>を受け取れるようにするため、anyを許容する
@@ -8,21 +9,21 @@ export function generateWriteErrorMessage(writeFileResult: ResultError<any>) {
     const code = writeFileResult.code?.toUpperCase();
 
     if (code?.startsWith("ENOSPC")) {
-      return "空き容量が足りません。";
+      return t("fileError.noSpace");
     }
 
     if (code?.startsWith("EACCES")) {
-      return "ファイルにアクセスする許可がありません。";
+      return t("fileError.noPermission");
     }
 
     if (code?.startsWith("EBUSY")) {
-      return "ファイルが開かれています。";
+      return t("fileError.busy");
     }
 
     if (code?.startsWith("ENOENT")) {
-      return "指定されたファイルまたはフォルダが見つかりません。";
+      return t("fileError.notFound");
     }
   }
 
-  return `何らかの理由で失敗しました。${writeFileResult.message}`;
+  return t("fileError.unknown", { message: writeFileResult.message });
 }

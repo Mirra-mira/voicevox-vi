@@ -35,6 +35,7 @@ import { uuid4 } from "@/helpers/random";
 import type { Track } from "@/domain/project/type";
 import { migrateProjectFileObject } from "@/infrastructures/projectFile/migration";
 import { toEditorTrack } from "@/infrastructures/projectFile/conversion";
+import { t } from "@/i18n";
 
 export const projectStoreState: ProjectStoreState = {
   savedLastCommandIds: { talk: null, song: null },
@@ -196,11 +197,12 @@ export const projectStore = createPartialStore<ProjectStoreTypes>({
         showNewerVersionWarningDialog: async () => {
           const result = await showQuestionDialog({
             type: "warning",
-            title:
-              "プロジェクトファイルが新しいバージョンのVOICEVOXで作成されています",
-            message:
-              "このプロジェクトファイルは新しいバージョンのVOICEVOXで作成されたため、一部の機能が正しく動作しない可能性があります。読み込みを続行しますか？",
-            buttons: ["いいえ", { text: "はい", color: "warning" }],
+            title: t("store.newerProjectTitle"),
+            message: t("store.newerProjectMessage"),
+            buttons: [
+              t("common.no"),
+              { text: t("common.yes"), color: "warning" },
+            ],
             cancel: 0,
           });
           return result === 1;
@@ -226,7 +228,7 @@ export const projectStore = createPartialStore<ProjectStoreTypes>({
         let filePath: undefined | string;
         if (payload.type == "dialog") {
           const ret = await window.backend.showOpenFileDialog({
-            title: "プロジェクトファイルの選択",
+            title: t("store.selectProjectFileTitle"),
             name: "VOICEVOX Project file",
             mimeType: "application/json",
             extensions: ["vvproj"],
@@ -266,8 +268,7 @@ export const projectStore = createPartialStore<ProjectStoreTypes>({
 
           if (getters.IS_EDITED) {
             const result = await actions.SAVE_OR_DISCARD_PROJECT_FILE({
-              additionalMessage:
-                "プロジェクトをロードすると現在のプロジェクトは破棄されます。",
+              additionalMessage: t("store.loadDiscardsCurrent"),
             });
             if (result == "canceled") {
               return false;
@@ -284,16 +285,16 @@ export const projectStore = createPartialStore<ProjectStoreTypes>({
           window.backend.logError(err);
           const message = (() => {
             if (typeof err === "string") return err;
-            if (!(err instanceof Error)) return "エラーが発生しました。";
+            if (!(err instanceof Error)) return t("common.errorOccurred");
             if (err instanceof ResultError && err.code === "ENOENT")
-              return "プロジェクトファイルが見つかりませんでした。ファイルが移動、または削除された可能性があります。";
+              return t("store.projectFileNotFound");
             if (err instanceof ProjectFileFormatError)
-              return "ファイルフォーマットが正しくありません。";
+              return t("store.invalidFileFormat");
             return err.message;
           })();
           await showAlertDialog({
-            title: "エラー",
-            message: `プロジェクトファイルの読み込みに失敗しました。\n${message}`,
+            title: t("common.error"),
+            message: `${t("store.loadProjectFailed")}\n${message}`,
           });
           return false;
         }
@@ -345,8 +346,8 @@ export const projectStore = createPartialStore<ProjectStoreTypes>({
         if (previousFilePath != undefined) {
           await showMessageDialog({
             type: "info",
-            title: "保存",
-            message: `編集中のプロジェクトが ${filePath} に切り替わりました。`,
+            title: t("store.saveTitle"),
+            message: t("store.projectSwitched", { filePath }),
           });
         }
       }
@@ -380,19 +381,19 @@ export const projectStore = createPartialStore<ProjectStoreTypes>({
    */
   SAVE_OR_DISCARD_PROJECT_FILE: {
     action: createUILockAction(async ({ actions }, { additionalMessage }) => {
-      let message = "プロジェクトの変更が保存されていません。";
+      let message = t("store.unsavedChanges");
       if (additionalMessage) {
         message += "\n" + additionalMessage;
       }
 
       const result: number = await showQuestionDialog({
         type: "warning",
-        title: "プロジェクトを保存しますか？",
+        title: t("store.saveProjectQuestion"),
         message,
         buttons: [
-          "キャンセル",
-          { text: "破棄する", color: "warning" },
-          { text: "保存する", color: "primary" },
+          t("common.cancel"),
+          { text: t("store.discard"), color: "warning" },
+          { text: t("store.save"), color: "primary" },
         ],
         cancel: 0,
       });

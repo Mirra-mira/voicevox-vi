@@ -321,6 +321,129 @@ export const ja = {
     IMPORT_TEXT: "テキスト読み込み",
     EMPTY: "空白",
   },
+
+  // ===== Chữ dùng chung =====
+  common: {
+    close: "閉じる",
+    cancel: "キャンセル",
+    ok: "OK",
+    detail: "詳細：{message}",
+    dontShowAgain: "今後このメッセージを表示しない",
+    error: "エラー",
+    unknownError: "不明なエラーが発生しました。",
+    errorOccurred: "エラーが発生しました。",
+    yes: "はい",
+    no: "いいえ",
+    wavFile: "WAV ファイル",
+    textFile: "テキストファイル",
+  },
+
+  // ===== Hộp thoại / thông báo dùng chung =====
+  dialog: {
+    mediaAudio: "音声",
+    mediaText: "テキスト",
+    mediaProject: "プロジェクト",
+    mediaLabel: "labファイル",
+    exported: "{media}を書き出しました",
+    textExportFailedTitle: "テキストの書き出しに失敗しました。",
+    textExportFailedMessage:
+      "書き込みエラーによって失敗しました。空き容量があることや、書き込み権限があることをご確認ください。",
+    exportFailedUnknown:
+      "何らかの理由で書き出しに失敗しました。ログを参照してください。",
+    exportFailedEngine:
+      "エンジンのエラーによって失敗しました。エンジンの再起動をお試しください。",
+    exportFailedTitle: "書き出しに失敗しました。",
+    saveAllResultTitle: "音声書き出し結果",
+    writeErrorCount: "{count}件の書き込みエラーによる失敗",
+    engineErrorCount: "{count}件のエンジンエラーによる失敗",
+    successCount: "{count}件の成功",
+  },
+
+  // ===== Màn hình chờ khởi động engine =====
+  engineStartup: {
+    failed: "エンジンの起動に失敗しました。エンジンの再起動をお試しください。",
+    starting: "エンジン起動中・・・",
+    preparing: "データ準備中・・・",
+    takingLong: "エンジン起動に時間がかかっています。",
+    reloadWithoutMultiEngine: "マルチエンジンをオフにして再読み込みする",
+    openQa: "Q&Aを見る",
+  },
+
+  // ===== Nút chọn nhân vật =====
+  character: {
+    noValidStyle: "有効なスタイルが選択されていません",
+    noSelectableStyle: "選択可能なスタイルがありません",
+    unselect: "選択解除",
+    styleMenuAria:
+      "{name}のスタイル、マウスオーバーするか、右矢印キーを押してスタイル選択を表示できます",
+    notSelected: "キャラクター未選択",
+    buttonAria:
+      "キャラクターとスタイルを変更、現在のキャラクターとスタイルは{current}",
+  },
+
+  // ===== Lỗi ghi file =====
+  fileError: {
+    noSpace: "空き容量が足りません。",
+    noPermission: "ファイルにアクセスする許可がありません。",
+    busy: "ファイルが開かれています。",
+    notFound: "指定されたファイルまたはフォルダが見つかりません。",
+    unknown: "何らかの理由で失敗しました。{message}",
+  },
+
+  // ===== Tên theme (key = theme.name) =====
+  theme: {
+    Default: "デフォルト",
+    Dark: "ダーク",
+  },
+
+  // ===== Thông báo / hộp thoại từ store =====
+  store: {
+    saveAudioTitle: "音声を保存",
+    saveConnectedAudioTitle: "音声を全て繋げて保存",
+    saveConnectedTextTitle: "文章を全て繋げてテキストファイルに保存",
+    changeVoiceFailed: "話者の変更に失敗しました：",
+    importTextTitle: "セリフ読み込み",
+    audioDeviceNotFound: "再生デバイスが見つかりません",
+    notMorphable: "モーフィングの設定が無効です。",
+    streamingUnstable:
+      "音声が途切れる場合は設定の「ストリーミング再生」を「安定」に変更してください",
+    newerProjectTitle:
+      "プロジェクトファイルが新しいバージョンのVOICEVOXで作成されています",
+    newerProjectMessage:
+      "このプロジェクトファイルは新しいバージョンのVOICEVOXで作成されたため、一部の機能が正しく動作しない可能性があります。読み込みを続行しますか？",
+    selectProjectFileTitle: "プロジェクトファイルの選択",
+    loadDiscardsCurrent:
+      "プロジェクトをロードすると現在のプロジェクトは破棄されます。",
+    projectFileNotFound:
+      "プロジェクトファイルが見つかりませんでした。ファイルが移動、または削除された可能性があります。",
+    invalidFileFormat: "ファイルフォーマットが正しくありません。",
+    loadProjectFailed: "プロジェクトファイルの読み込みに失敗しました。",
+    saveTitle: "保存",
+    projectSwitched: "編集中のプロジェクトが {filePath} に切り替わりました。",
+    unsavedChanges: "プロジェクトの変更が保存されていません。",
+    saveProjectQuestion: "プロジェクトを保存しますか？",
+    discard: "破棄する",
+    save: "保存する",
+    saveProjectFileTitle: "プロジェクトファイルの保存",
+    saveProjectFailed: "プロジェクトファイルの保存に失敗しました",
+    checkingGpu: "GPUデバイスを確認中です",
+    noGpuTitle: "対応するGPUデバイスが見つかりません",
+    noGpuMessage:
+      "GPUモードの利用には対応するGPUデバイスが必要です。\nこのままGPUモードに変更するとエンジンエラーが発生する可能性があります。本当に変更しますか？",
+    dontChange: "変更しない",
+    change: "変更する",
+    changingMode: "起動モードを変更中です",
+    gpuFailedTitle: "GPUモードに変更できませんでした",
+    gpuFailedMessage:
+      "GPUモードでエンジンを起動できなかったためCPUモードに戻します",
+    playFailed: "音声の再生を開始できませんでした",
+    saveLabTitle: "labファイルを保存",
+    exportProjectTitle: "プロジェクトを書き出し",
+    trackCopySuffix: "{name} - コピー",
+    noAudioCellSelectedTitle: "テキスト欄が選択されていません",
+    noAudioCellSelectedMessage:
+      "音声を書き出したいテキスト欄を選択してください。",
+  },
 };
 
 export type MessageSchema = typeof ja;

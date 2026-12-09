@@ -67,6 +67,7 @@ import { ensureNotNullish, UnreachableError } from "@/type/utility";
 import { errorToMessage } from "@/helpers/errorHelper";
 import path from "@/helpers/path";
 import { generateTextFileData } from "@/helpers/fileDataGenerator";
+import { t } from "@/i18n";
 
 const audioCache = new LruCache<AudioUniqueId, { wav: Blob; startsAt: number }>(
   256,
@@ -1445,8 +1446,8 @@ export const audioStore = createPartialStore<AudioStoreTypes>({
           );
         } else {
           filePath ??= await window.backend.showSaveFileDialog({
-            title: "音声を保存",
-            name: "WAV ファイル",
+            title: t("store.saveAudioTitle"),
+            name: t("common.wavFile"),
             extensions: ["wav"],
             defaultPath: defaultAudioFileName,
           });
@@ -1510,7 +1511,7 @@ export const audioStore = createPartialStore<AudioStoreTypes>({
             path: filePath,
             errorMessage:
               (e instanceof Error ? e.message : String(e)) ||
-              "不明なエラーが発生しました。",
+              t("common.unknownError"),
           };
         }
       },
@@ -1535,7 +1536,7 @@ export const audioStore = createPartialStore<AudioStoreTypes>({
           dirPath = state.savingSetting.fixedExportDir;
         } else {
           const selectedDirPath = await window.backend.showSaveDirectoryDialog({
-            title: "音声を保存",
+            title: t("store.saveAudioTitle"),
           });
           if (selectedDirPath == undefined) {
             return "canceled";
@@ -1583,8 +1584,8 @@ export const audioStore = createPartialStore<AudioStoreTypes>({
           );
         } else {
           filePath ??= await window.backend.showSaveFileDialog({
-            title: "音声を全て繋げて保存",
-            name: "WAV ファイル",
+            title: t("store.saveConnectedAudioTitle"),
+            name: t("common.wavFile"),
             extensions: ["wav"],
             defaultPath: defaultFileName,
           });
@@ -1696,7 +1697,7 @@ export const audioStore = createPartialStore<AudioStoreTypes>({
             path: filePath,
             errorMessage:
               (e instanceof Error ? e.message : String(e)) ||
-              "不明なエラーが発生しました。",
+              t("common.unknownError"),
           };
         }
       },
@@ -1717,8 +1718,8 @@ export const audioStore = createPartialStore<AudioStoreTypes>({
           );
         } else {
           filePath ??= await window.backend.showSaveFileDialog({
-            title: "文章を全て繋げてテキストファイルに保存",
-            name: "テキストファイル",
+            title: t("store.saveConnectedTextTitle"),
+            name: t("common.textFile"),
             extensions: ["txt"],
             defaultPath: defaultFileName,
           });
@@ -2100,7 +2101,7 @@ export const audioCommandStore = transformCommandStore(
 
         if (Object.keys(errors).length > 0) {
           throw new Error(
-            `話者の変更に失敗しました：\n${Object.entries(errors)
+            `${t("store.changeVoiceFailed")}\n${Object.entries(errors)
               .map(
                 ([audioKey, error]) => `${audioKey}：${errorToMessage(error)}`,
               )
@@ -2864,7 +2865,7 @@ export const audioCommandStore = transformCommandStore(
           let filePath: undefined | string;
           if (payload.type == "dialog") {
             filePath = await window.backend.showOpenFileDialog({
-              title: "セリフ読み込み",
+              title: t("store.importTextTitle"),
               name: "Text",
               mimeType: "plain/text",
               extensions: ["txt"],
