@@ -22,6 +22,7 @@ import {
 import { initializeWelcomeWindowManager } from "./manager/windowManager/welcome";
 import { initializeIpcMainHandleManager } from "./manager/ipcMainHandleManager";
 import { initializeWelcomeIpcMainHandleManager } from "./manager/welcomeIpcMainHandleManager";
+import { tMain } from "./i18n";
 import { assertNonNullable } from "@/type/utility";
 import type { EngineInfo } from "@/type/preload";
 import { isDevelopment, isMac, isProduction, isTest } from "@/helpers/platform";
@@ -102,14 +103,14 @@ process.on("uncaughtException", (error) => {
   } else {
     const { message, name } = error;
     let detailedMessage = "";
-    detailedMessage += `メインプロセスで原因不明のエラーが発生しました。\n`;
-    detailedMessage += `エラー名: ${name}\n`;
-    detailedMessage += `メッセージ: ${message}\n`;
+    detailedMessage += `${tMain("main.unknownErrorDetail")}\n`;
+    detailedMessage += `${tMain("main.errorName", { name })}\n`;
+    detailedMessage += `${tMain("main.errorMessage", { message })}\n`;
     if (error.stack) {
-      detailedMessage += `スタックトレース: \n${error.stack}`;
+      detailedMessage += `${tMain("main.stackTrace")}\n${error.stack}`;
     }
 
-    dialog.showErrorBox("エラー", detailedMessage);
+    dialog.showErrorBox(tMain("common.error"), detailedMessage);
   }
 });
 process.on("unhandledRejection", (reason) => {
@@ -245,7 +246,7 @@ const onEngineProcessError = (engineInfo: EngineInfo, error: Error) => {
     log.error(`onEngineProcessError: win is undefined`);
   }
 
-  dialog.showErrorBox("音声合成エンジンエラー", error.message);
+  dialog.showErrorBox(tMain("main.engineError"), error.message);
 };
 
 initializeRuntimeInfoManager({
@@ -293,8 +294,8 @@ function checkMultiEngineEnabled(): boolean {
   if (!enabled) {
     mainWindowManager.showMessageBoxSync({
       type: "info",
-      title: "マルチエンジン機能が無効です",
-      message: `マルチエンジン機能が無効です。vvppファイルを使用するには設定からマルチエンジン機能を有効にしてください。`,
+      title: tMain("main.multiEngineDisabledTitle"),
+      message: tMain("main.multiEngineDisabledMessage"),
       buttons: ["OK"],
       noLink: true,
     });

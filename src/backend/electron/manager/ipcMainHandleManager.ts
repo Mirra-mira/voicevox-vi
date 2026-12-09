@@ -9,6 +9,7 @@ import { translateWithDeepL } from "../deepl";
 import { type IpcMainHandle, registerIpcMainHandle } from "../ipc";
 import { getAppStateController } from "../appStateController";
 import type { IpcIHData } from "../ipcType";
+import { tMain } from "../i18n";
 import { getEngineInfoManager } from "./engineInfoManager";
 import { getEngineProcessManager } from "./engineProcessManager";
 import { getMainWindowManager } from "./windowManager/main";
@@ -58,11 +59,11 @@ async function retryShowSaveDialogWhileSafeDir<
     const windowManager = getMainWindowManager();
     const productName = app.getName().toUpperCase();
     const warningResult = await windowManager.showMessageBox({
-      message: `指定された保存先は${productName}により自動的に削除される可能性があります。\n他の場所に保存することをおすすめします。`,
+      message: tMain("main.unsafeSaveLocation", { productName }),
       type: "warning",
-      buttons: ["保存場所を変更", "無視して保存"],
+      buttons: [tMain("main.changeSaveLocation"), tMain("main.ignoreAndSave")],
       defaultId: 0,
-      title: "警告",
+      title: tMain("main.warning"),
       cancelId: 0,
     });
     return warningResult.response === 0 ? "retry" : "forceSave";

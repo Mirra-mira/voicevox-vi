@@ -900,6 +900,59 @@ export const ja = {
     reasonNotInstalled: "エンジンがインストールされていません。",
     installFailed: "エンジンのインストールに失敗しました",
   },
+
+  // ===== Hộp thoại native của Electron main process =====
+  main: {
+    saveCheckFailedTitle: "保存の確認に失敗しました",
+    saveCheckFailedMessage:
+      "未保存のデータがある場合、終了すると失われます。終了しますか？",
+    dontQuit: "終了しない",
+    quit: "終了する",
+    notDefaultEngine: "これはデフォルトエンジンではありません。",
+    sameAsDefaultEngine:
+      "デフォルトエンジンと同じエンジンはインストールできません。",
+    installVvppFailed: "{path} をインストールできませんでした。",
+    addEngineConfirmTitle: "エンジン追加の確認",
+    installError: "インストールエラー",
+    reloadRequiredTitle: "再読み込みが必要です",
+    reloadRequiredMessage:
+      "VVPPファイルを読み込みました。反映には再読み込みが必要です。今すぐ再読み込みしますか？",
+    reload: "再読み込み",
+    uninstallFailed: "{engineId} をアンインストールできませんでした。",
+    latestInfoNetworkError:
+      "ネットワークエラーにより最新のエンジン情報を取得できませんでした。インターネット接続を確認して、再試行してください。",
+    latestInfoUnsupported:
+      "エンジン情報の形式がこのバージョンのVOICEVOXに対応していません。VOICEVOXをアップデートしてください。",
+    unknownErrorDetail: "メインプロセスで原因不明のエラーが発生しました。",
+    errorName: "エラー名: {name}",
+    errorMessage: "メッセージ: {message}",
+    stackTrace: "スタックトレース: ",
+    engineError: "音声合成エンジンエラー",
+    multiEngineDisabledTitle: "マルチエンジン機能が無効です",
+    multiEngineDisabledMessage:
+      "マルチエンジン機能が無効です。vvppファイルを使用するには設定からマルチエンジン機能を有効にしてください。",
+    engineLoadFailedTitle: "エンジンの読み込みに失敗しました。",
+    engineLoadFailedMessage:
+      "{dir}を読み込めませんでした。このエンジンは削除されます。",
+    engineStartFailedTitle: "{name} の起動に失敗しました",
+    noAltPort:
+      "{port}番ポートの代わりに利用可能なポートが見つかりませんでした。PCを再起動してください。",
+    engineCrashed:
+      "音声合成エンジンが異常終了しました。エンジンを再起動してください。",
+    namedEngineCrashed:
+      "{name}が異常終了しました。エンジンを再起動してください。",
+    unsafeSaveLocation:
+      "指定された保存先は{productName}により自動的に削除される可能性があります。\n他の場所に保存することをおすすめします。",
+    changeSaveLocation: "保存場所を変更",
+    ignoreAndSave: "無視して保存",
+    warning: "警告",
+    engineDeleteErrorTitle: "エンジン削除エラー",
+    engineDeleteErrorMessage:
+      "エンジンの削除に失敗しました。エンジンのフォルダを手動で削除してください。\n{dir}\nエラー内容: {error}",
+    engineAddErrorTitle: "エンジン追加エラー",
+    engineAddErrorMessage:
+      "エンジンの追加に失敗しました。エンジンのフォルダを手動で移動してください。\n{from} -> {to}\nエラー内容: {error}",
+  },
 };
 
 export type MessageSchema = typeof ja;

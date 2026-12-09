@@ -7,6 +7,7 @@ import { getRuntimeInfoManager } from "./manager/RuntimeInfoManager";
 import { getVvppManager } from "./manager/vvppManager";
 import { getMainWindowManager } from "./manager/windowManager/main";
 import { MultiDownloader } from "./multiDownloader";
+import { tMain } from "./i18n";
 import {
   type EngineId,
   type EngineInfo,
@@ -75,18 +76,16 @@ export class EngineAndVvppController {
         extractedEngineFiles.getManifest().uuid,
       );
       if (asDefaultVvppEngine && !isDefaultEngine) {
-        throw new DisplayableError("これはデフォルトエンジンではありません。");
+        throw new DisplayableError(tMain("main.notDefaultEngine"));
       }
       if (!asDefaultVvppEngine && isDefaultEngine) {
-        throw new DisplayableError(
-          "デフォルトエンジンと同じエンジンはインストールできません。",
-        );
+        throw new DisplayableError(tMain("main.sameAsDefaultEngine"));
       }
 
       await this.vvppManager.install({ extractedEngineFiles, immediate });
     } catch (e) {
       throw new DisplayableError(
-        `${vvppPath} をインストールできませんでした。`,
+        tMain("main.installVvppFailed", { path: vvppPath }),
         { cause: e },
       );
     }
@@ -110,9 +109,9 @@ export class EngineAndVvppController {
     const windowManager = getMainWindowManager();
     const result = windowManager.showMessageBoxSync({
       type: "warning",
-      title: "エンジン追加の確認",
-      message: `この操作はコンピュータに損害を与える可能性があります。エンジンの配布元が信頼できない場合は追加しないでください。`,
-      buttons: ["追加", "キャンセル"],
+      title: tMain("main.addEngineConfirmTitle"),
+      message: tMain("engineManage.addWarning"),
+      buttons: [tMain("common.add"), tMain("common.cancel")],
       noLink: true,
       cancelId: 1,
     });
@@ -128,7 +127,7 @@ export class EngineAndVvppController {
       });
     } catch (e) {
       log.error(e);
-      dialog.showErrorBox("インストールエラー", errorToMessage(e));
+      dialog.showErrorBox(tMain("main.installError"), errorToMessage(e));
       return;
     }
 
@@ -136,10 +135,9 @@ export class EngineAndVvppController {
       void windowManager
         .showMessageBox({
           type: "info",
-          title: "再読み込みが必要です",
-          message:
-            "VVPPファイルを読み込みました。反映には再読み込みが必要です。今すぐ再読み込みしますか？",
-          buttons: ["再読み込み", "キャンセル"],
+          title: tMain("main.reloadRequiredTitle"),
+          message: tMain("main.reloadRequiredMessage"),
+          buttons: [tMain("main.reload"), tMain("common.cancel")],
           noLink: true,
           cancelId: 1,
         })
@@ -174,10 +172,9 @@ export class EngineAndVvppController {
       // そのため、アプリの終了時に削除するようにする。
       this.vvppManager.markWillDelete(engineId);
     } catch (e) {
-      throw new DisplayableError(
-        `${engineId} をアンインストールできませんでした。`,
-        { cause: e },
-      );
+      throw new DisplayableError(tMain("main.uninstallFailed", { engineId }), {
+        cause: e,
+      });
     }
   }
 
@@ -304,15 +301,12 @@ export class EngineAndVvppController {
         net.fetch.bind(net),
       );
     } catch (cause) {
-      throw new DisplayableError(
-        "ネットワークエラーにより最新のエンジン情報を取得できませんでした。インターネット接続を確認して、再試行してください。",
-        { cause },
-      );
+      throw new DisplayableError(tMain("main.latestInfoNetworkError"), {
+        cause,
+      });
     }
     if (latestInfo.formatVersion !== 1) {
-      throw new DisplayableError(
-        "エンジン情報の形式がこのバージョンのVOICEVOXに対応していません。VOICEVOXをアップデートしてください。",
-      );
+      throw new DisplayableError(tMain("main.latestInfoUnsupported"));
     }
 
     const availableRuntimeTargets: EnginePackageLatestInfo["availableRuntimeTargets"] =

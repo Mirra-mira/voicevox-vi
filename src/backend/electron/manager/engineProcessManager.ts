@@ -17,6 +17,7 @@ import {
 } from "../portHelper";
 
 import { getConfigManager } from "../electronConfig";
+import { tMain } from "../i18n";
 import { getEngineInfoManager } from "./engineInfoManager";
 import { EngineId, type EngineInfo } from "@/type/preload";
 import { createLogger } from "@/helpers/log";
@@ -119,8 +120,8 @@ export class EngineProcessManager {
       if (altPort == undefined) {
         log.error(`ENGINE ${engineId}: No Alternative Port Found`);
         dialog.showErrorBox(
-          `${engineInfo.name} の起動に失敗しました`,
-          `${port}番ポートの代わりに利用可能なポートが見つかりませんでした。PCを再起動してください。`,
+          tMain("main.engineStartFailedTitle", { name: engineInfo.name }),
+          tMain("main.noAltPort", { port }),
         );
         app.exit(1);
         throw new Error("No Alternative Port Found");
@@ -211,8 +212,8 @@ export class EngineProcessManager {
       if (!engineProcessContainer.isGracefulShutdown) {
         const errorMessage =
           engineInfos.length === 1
-            ? "音声合成エンジンが異常終了しました。エンジンを再起動してください。"
-            : `${engineInfo.name}が異常終了しました。エンジンを再起動してください。`;
+            ? tMain("main.engineCrashed")
+            : tMain("main.namedEngineCrashed", { name: engineInfo.name });
         if (!errorNotified) {
           errorNotified = true;
           this.onEngineProcessError(engineInfo, new Error(errorMessage));

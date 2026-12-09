@@ -5,6 +5,7 @@ import * as shlex from "shlex";
 import { dialog } from "electron"; // FIXME: ここでelectronをimportするのは良くない
 
 import { getConfigManager } from "../electronConfig";
+import { tMain } from "../i18n";
 import {
   type EngineInfo,
   type EngineDirValidationResult,
@@ -154,8 +155,8 @@ export class EngineInfoManager {
         // 動かないエンジンは追加できないので削除
         // FIXME: エンジン管理UIで削除可能にする
         dialog.showErrorBox(
-          "エンジンの読み込みに失敗しました。",
-          `${engineDir}を読み込めませんでした。このエンジンは削除されます。`,
+          tMain("main.engineLoadFailedTitle"),
+          tMain("main.engineLoadFailedMessage", { dir: engineDir }),
         );
         configManager.set(
           "registeredEngineDirs",

@@ -896,4 +896,55 @@ export const vi: MessageSchema = {
     reasonNotInstalled: "Chưa cài engine nào.",
     installFailed: "Cài engine thất bại",
   },
+
+  // ===== Hộp thoại native của Electron main process =====
+  main: {
+    saveCheckFailedTitle: "Kiểm tra lưu thất bại",
+    saveCheckFailedMessage:
+      "Nếu có dữ liệu chưa lưu, thoát sẽ làm mất dữ liệu. Vẫn thoát?",
+    dontQuit: "Không thoát",
+    quit: "Thoát",
+    notDefaultEngine: "Đây không phải engine mặc định.",
+    sameAsDefaultEngine: "Không thể cài engine trùng với engine mặc định.",
+    installVvppFailed: "Không cài được {path}.",
+    addEngineConfirmTitle: "Xác nhận thêm engine",
+    installError: "Lỗi cài đặt",
+    reloadRequiredTitle: "Cần tải lại",
+    reloadRequiredMessage:
+      "Đã đọc file VVPP. Cần tải lại để áp dụng. Tải lại ngay?",
+    reload: "Tải lại",
+    uninstallFailed: "Không gỡ được {engineId}.",
+    latestInfoNetworkError:
+      "Lỗi mạng, không lấy được thông tin engine mới nhất. Hãy kiểm tra kết nối Internet và thử lại.",
+    latestInfoUnsupported:
+      "Định dạng thông tin engine không tương thích với phiên bản VOICEVOX này. Hãy cập nhật VOICEVOX.",
+    unknownErrorDetail:
+      "Đã xảy ra lỗi không rõ nguyên nhân trong main process.",
+    errorName: "Tên lỗi: {name}",
+    errorMessage: "Thông điệp: {message}",
+    stackTrace: "Stack trace: ",
+    engineError: "Lỗi engine tổng hợp giọng",
+    multiEngineDisabledTitle: "Tính năng đa engine đang tắt",
+    multiEngineDisabledMessage:
+      "Tính năng đa engine đang tắt. Để dùng file vvpp, hãy bật tính năng đa engine trong Cài đặt.",
+    engineLoadFailedTitle: "Tải engine thất bại.",
+    engineLoadFailedMessage: "Không đọc được {dir}. Engine này sẽ bị xóa.",
+    engineStartFailedTitle: "Khởi động {name} thất bại",
+    noAltPort:
+      "Không tìm được cổng thay thế cho cổng {port}. Hãy khởi động lại máy tính.",
+    engineCrashed:
+      "Engine tổng hợp giọng đã dừng bất thường. Hãy khởi động lại engine.",
+    namedEngineCrashed: "{name} đã dừng bất thường. Hãy khởi động lại engine.",
+    unsafeSaveLocation:
+      "Vị trí lưu đã chọn có thể bị {productName} tự động xóa.\nNên lưu ở nơi khác.",
+    changeSaveLocation: "Đổi vị trí lưu",
+    ignoreAndSave: "Bỏ qua và lưu",
+    warning: "Cảnh báo",
+    engineDeleteErrorTitle: "Lỗi xóa engine",
+    engineDeleteErrorMessage:
+      "Xóa engine thất bại. Hãy tự xóa thư mục engine.\n{dir}\nChi tiết lỗi: {error}",
+    engineAddErrorTitle: "Lỗi thêm engine",
+    engineAddErrorMessage:
+      "Thêm engine thất bại. Hãy tự di chuyển thư mục engine.\n{from} -> {to}\nChi tiết lỗi: {error}",
+  },
 };

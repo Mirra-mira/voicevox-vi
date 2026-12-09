@@ -3,6 +3,7 @@ import { getMainWindowManager } from "./manager/windowManager/main";
 import { getEngineAndVvppController } from "./engineAndVvppController";
 import { getConfigManager } from "./electronConfig";
 import { getWelcomeWindowManager } from "./manager/windowManager/welcome";
+import { tMain } from "./i18n";
 import { ExhaustiveError } from "@/type/utility";
 import { createLogger } from "@/helpers/log";
 import { Mutex } from "@/helpers/mutex";
@@ -155,10 +156,9 @@ export class AppStateController {
       void mainWindowManager
         .showMessageBox({
           type: "error",
-          title: "保存の確認に失敗しました",
-          message:
-            "未保存のデータがある場合、終了すると失われます。終了しますか？",
-          buttons: ["終了しない", "終了する"],
+          title: tMain("main.saveCheckFailedTitle"),
+          message: tMain("main.saveCheckFailedMessage"),
+          buttons: [tMain("main.dontQuit"), tMain("main.quit")],
           defaultId: 0,
           cancelId: 0,
         })

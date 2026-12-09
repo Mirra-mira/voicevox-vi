@@ -3,6 +3,7 @@ import path from "node:path";
 import { dialog } from "electron";
 import type { ExtractedEngineFiles } from "../ExtractedEngineFiles";
 import { VvppFileExtractor } from "../vvppFile";
+import { tMain } from "../i18n";
 import type {
   EngineId,
   EngineInfo,
@@ -216,8 +217,11 @@ export class VvppManager {
         } catch (e) {
           log.error("Failed to delete engine directory: ", e);
           dialog.showErrorBox(
-            "エンジン削除エラー",
-            `エンジンの削除に失敗しました。エンジンのフォルダを手動で削除してください。\n${deletingEngineDir}\nエラー内容: ${errorToMessage(e)}`,
+            tMain("main.engineDeleteErrorTitle"),
+            tMain("main.engineDeleteErrorMessage", {
+              dir: deletingEngineDir,
+              error: errorToMessage(e),
+            }),
           );
         }
       }),
@@ -231,8 +235,12 @@ export class VvppManager {
         } catch (e) {
           log.error("Failed to rename engine directory: ", e);
           dialog.showErrorBox(
-            "エンジン追加エラー",
-            `エンジンの追加に失敗しました。エンジンのフォルダを手動で移動してください。\n${extractedEngineFiles.getExtractedEngineDir()} -> ${to}\nエラー内容: ${errorToMessage(e)}`,
+            tMain("main.engineAddErrorTitle"),
+            tMain("main.engineAddErrorMessage", {
+              from: extractedEngineFiles.getExtractedEngineDir(),
+              to,
+              error: errorToMessage(e),
+            }),
           );
         }
       }),
