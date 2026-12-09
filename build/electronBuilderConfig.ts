@@ -120,8 +120,9 @@ const builderOptions: ElectronBuilderConfiguration = {
     },
   ],
   // electron-builder installer
-  productName: "VOICEVOX",
-  appId: "jp.hiroshiba.voicevox",
+  // Bản tiếng Việt dùng cá nhân: đặt tên/ID riêng để không trùng với VOICEVOX chính thức
+  productName: "VOICEVOX-vi",
+  appId: "jp.hiroshiba.voicevox-vi",
   copyright: "Hiroshiba Kazuyuki",
   afterAllArtifactBuild: (buildResult) =>
     afterAllArtifactBuild(buildResult, installerMode),
