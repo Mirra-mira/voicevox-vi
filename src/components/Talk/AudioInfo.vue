@@ -195,6 +195,34 @@
               parameter.label
             }}</span></template
           >
+          <!-- Nút đặt lại thông số về giá trị mặc định (mờ khi đã ở mặc định) -->
+          <template #after>
+            <QBtn
+              flat
+              round
+              dense
+              size="sm"
+              icon="restart_alt"
+              color="display"
+              :disable="
+                parameter.slider.qSliderProps.disable.value ||
+                parameter.slider.state.currentValue.value?.toFixed(2) ===
+                  parameter.defaultValue.toFixed(2)
+              "
+              :aria-label="
+                t('talk.resetParameter', {
+                  value: parameter.defaultValue.toFixed(2),
+                })
+              "
+              @click="parameter.onChange(parameter.defaultValue)"
+            >
+              <QTooltip :delay="500">{{
+                t("talk.resetParameter", {
+                  value: parameter.defaultValue.toFixed(2),
+                })
+              }}</QTooltip>
+            </QBtn>
+          </template>
         </QInput>
         <QSlider
           dense
@@ -337,7 +365,10 @@ import {
 } from "@/helpers/previewSliderHelper";
 import type { EngineManifest } from "@/openapi";
 import { useDefaultPreset } from "@/composables/useDefaultPreset";
-import { SLIDER_PARAMETERS } from "@/store/utility";
+import {
+  DEFAULT_TALK_PARAMETER_VALUES,
+  SLIDER_PARAMETERS,
+} from "@/store/utility";
 import { createLogger } from "@/helpers/log";
 import { ensureNotNullish } from "@/type/utility";
 
@@ -371,6 +402,7 @@ type ParameterConfig = {
   sliderProps: Omit<PreviewSliderHelperProps, "onChange">;
   onChange: PreviewSliderHelperProps["onChange"]; // NOTE: onChangeだけ使い回すので分離している
   key: PresetSliderKey;
+  defaultValue: number; // Giá trị khi bấm nút đặt lại
 };
 const parameterConfigs = computed<ParameterConfig[]>(() => [
   {
@@ -391,6 +423,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         speedScale,
       }),
     key: "speedScale",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.speedScale,
   },
   {
     label: t("talk.pitchScale"),
@@ -409,6 +442,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         pitchScale,
       }),
     key: "pitchScale",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.pitchScale,
   },
   {
     label: t("talk.intonationScale"),
@@ -428,6 +462,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         intonationScale,
       }),
     key: "intonationScale",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.intonationScale,
   },
   {
     label: t("talk.volumeScale"),
@@ -447,6 +482,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         volumeScale,
       }),
     key: "volumeScale",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.volumeScale,
   },
   {
     label: t("talk.pauseLengthScale"),
@@ -466,6 +502,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         pauseLengthScale,
       }),
     key: "pauseLengthScale",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.pauseLengthScale,
   },
   {
     label: t("talk.prePhonemeLength"),
@@ -484,6 +521,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         prePhonemeLength,
       }),
     key: "prePhonemeLength",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.prePhonemeLength,
   },
   {
     label: t("talk.postPhonemeLength"),
@@ -502,6 +540,7 @@ const parameterConfigs = computed<ParameterConfig[]>(() => [
         postPhonemeLength,
       }),
     key: "postPhonemeLength",
+    defaultValue: DEFAULT_TALK_PARAMETER_VALUES.postPhonemeLength,
   },
 ]);
 
@@ -511,6 +550,7 @@ type Parameter = {
   slider: PreviewSliderHelper;
   onChange: PreviewSliderHelperProps["onChange"];
   key: PresetSliderKey;
+  defaultValue: number;
 };
 const parameters = computed<Parameter[]>(() =>
   parameterConfigs.value.map((parameterConfig) => ({
@@ -521,6 +561,7 @@ const parameters = computed<Parameter[]>(() =>
     }),
     onChange: parameterConfig.onChange,
     key: parameterConfig.key,
+    defaultValue: parameterConfig.defaultValue,
   })),
 );
 

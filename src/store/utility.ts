@@ -74,6 +74,23 @@ type SliderParameter = {
 };
 
 /**
+ * Giá trị mặc định của các thông số trong khung AudioInfo,
+ * dùng cho nút "đặt lại mặc định" (khớp với preset mặc định trong store/preset.ts).
+ */
+export const DEFAULT_TALK_PARAMETER_VALUES: Record<
+  Exclude<PresetSliderKey, "morphingRate">,
+  number
+> = {
+  speedScale: 1.0,
+  pitchScale: 0.0,
+  intonationScale: 1.0,
+  volumeScale: 1.0,
+  pauseLengthScale: 1.0,
+  prePhonemeLength: 0.1,
+  postPhonemeLength: 0.1,
+};
+
+/**
  * AudioInfoコンポーネントに表示されるパラメータ
  * TODO: src/domain/talk.ts辺りに切り出す
  */

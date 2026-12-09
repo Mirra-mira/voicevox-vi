@@ -57,3 +57,30 @@ test("音声パラメータ引き継ぎの設定", async ({ page }) => {
   await page.waitForTimeout(100);
   await validateValue(inputTag, "2.00");
 });
+
+test("パラメータをデフォルト値に戻すボタン", async ({ page }) => {
+  await navigateToMain(page);
+  await page.waitForTimeout(100);
+  await page.locator(".audio-cell input").first().press("Enter");
+  await page.waitForTimeout(100);
+  const inputTag = page.locator(".parameters .q-field__native").first();
+  await expect(inputTag).toBeVisible();
+  const resetButton = page
+    .getByRole("button", { name: "デフォルト値（1.00）に戻す" })
+    .first();
+
+  // Đang ở giá trị mặc định thì nút bị vô hiệu
+  await validateValue(inputTag, "1.00");
+  await expect(resetButton).toBeDisabled();
+
+  // Đổi giá trị rồi bấm nút thì quay về mặc định
+  await inputTag.evaluate((e: HTMLInputElement) => {
+    e.value = "0.50";
+    e.dispatchEvent(new Event("change"));
+  });
+  await validateValue(inputTag, "0.50");
+  await expect(resetButton).toBeEnabled();
+  await resetButton.click();
+  await expect(inputTag).toHaveValue("1.00");
+  await expect(resetButton).toBeDisabled();
+});

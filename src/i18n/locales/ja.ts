@@ -306,6 +306,7 @@ export const ja = {
     translateErrorNetwork:
       "DeepLに接続できませんでした。インターネット接続を確認してください。",
     translateErrorUnknown: "予期しないエラーが発生しました。",
+    resetParameter: "デフォルト値（{value}）に戻す",
   },
 
   // ===== Tên nút trên thanh công cụ (key = ToolbarButtonTagType) =====

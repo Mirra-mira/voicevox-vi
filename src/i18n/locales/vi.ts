@@ -309,6 +309,7 @@ export const vi: MessageSchema = {
     translateErrorNetwork:
       "Không kết nối được tới DeepL. Hãy kiểm tra kết nối mạng.",
     translateErrorUnknown: "Đã xảy ra lỗi không xác định.",
+    resetParameter: "Đặt lại mặc định ({value})",
   },
 
   // ===== Tên nút trên thanh công cụ (key = ToolbarButtonTagType) =====
