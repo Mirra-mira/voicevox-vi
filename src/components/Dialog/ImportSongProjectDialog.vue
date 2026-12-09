@@ -2,7 +2,7 @@
   <QDialog ref="dialogRef" @beforeShow="initializeValues">
     <QCard class="q-py-sm q-px-md dialog-card">
       <QCardSection>
-        <div class="text-h5">インポート</div>
+        <div class="text-h5">{{ t("common.import") }}</div>
       </QCardSection>
 
       <QSeparator />
@@ -10,16 +10,18 @@
       <QCardSection class="q-py-none">
         <QFile
           :modelValue="projectFile"
-          label="インポートするファイル"
+          :label="t('importSong.fileLabel')"
           class="q-my-sm"
           :accept="acceptExtensions"
           :errorMessage="projectFileErrorMessage"
           :error="!!projectFileErrorMessage"
-          placeholder="ファイルを選択してください"
+          :placeholder="t('importSong.filePlaceholder')"
           @update:modelValue="handleFileChange"
         />
         <div v-if="projectFile == null">
-          <span class="text-weight-bold">対応しているファイル形式</span>
+          <span class="text-weight-bold">{{
+            t("importSong.supportedFormats")
+          }}</span>
           <ul>
             <li
               v-for="[name, extensions] in projectNameToExtensions"
@@ -49,7 +51,9 @@
               <QItemLabel>
                 {{ index + 1 }}：{{ track.name || DEFAULT_TRACK_NAME }}
               </QItemLabel>
-              <QItemLabel caption>ノート数：{{ track.noteLength }}</QItemLabel>
+              <QItemLabel caption>{{
+                t("importSong.noteCount", { n: track.noteLength })
+              }}</QItemLabel>
             </QItemSection>
           </QItem>
         </QList>
@@ -62,7 +66,7 @@
         <QBtn
           unelevated
           align="right"
-          label="キャンセル"
+          :label="t('common.cancel')"
           color="toolbar-button"
           textColor="toolbar-button-display"
           class="text-no-wrap text-bold q-mr-sm"
@@ -71,7 +75,7 @@
         <QBtn
           unelevated
           align="right"
-          label="インポート"
+          :label="t('common.import')"
           color="toolbar-button"
           textColor="toolbar-button-display"
           class="text-no-wrap text-bold q-mr-sm"
@@ -100,6 +104,7 @@ import { ExhaustiveError } from "@/type/utility";
 import type { IsEqual } from "@/type/utility";
 import type { LatestProjectType } from "@/infrastructures/projectFile/type";
 import { DEFAULT_TRACK_NAME } from "@/song/domain";
+import { t } from "@/i18n";
 
 const { dialogRef, onDialogOK, onDialogCancel } = useDialogPluginComponent();
 
@@ -160,24 +165,24 @@ const projectFileErrorMessage = computed(() => {
   if (error.value) {
     switch (error.value) {
       case "emptyProject":
-        return "プロジェクトが空です";
+        return t("importSong.errorEmptyProject");
       case "overlapping":
-        return "ノートが重なっています";
+        return t("importSong.errorOverlapping");
       case "parseFailed":
-        return "ファイルの解析に失敗しました";
+        return t("importSong.errorParseFailed");
       case "oldProject":
-        return "古いプロジェクトファイルです";
+        return t("importSong.errorOldProject");
       case "unknown":
-        return "不明なエラーが発生しました";
+        return t("importSong.errorUnknown");
     }
 
     throw new ExhaustiveError(error.value);
   } else if (project.value) {
     const tracks = getProjectTracks(project.value);
     if (tracks.length === 0) {
-      return "トラックがありません";
+      return t("importSong.errorNoTracks");
     } else if (tracks.every((track) => track.noteLength === 0)) {
-      return "ノートがありません";
+      return t("importSong.errorNoNotes");
     }
   }
 

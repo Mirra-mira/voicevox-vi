@@ -10,9 +10,9 @@
       <QPageContainer class="root">
         <QHeader class="q-py-sm">
           <QToolbar>
-            <QToolbarTitle class="text-display"
-              >ツールバーのカスタマイズ</QToolbarTitle
-            >
+            <QToolbarTitle class="text-display">{{
+              t("toolbarCustom.title")
+            }}</QToolbarTitle>
             <QSpace />
             <QBtn
               unelevated
@@ -21,7 +21,7 @@
               class="text-no-wrap text-bold q-mr-sm"
               :disable="isDefault"
               @click="applyDefaultSetting"
-              >デフォルトに戻す</QBtn
+              >{{ t("common.resetToDefault") }}</QBtn
             >
             <QBtn
               unelevated
@@ -30,7 +30,7 @@
               class="text-no-wrap text-bold q-mr-sm"
               :disable="!isChanged"
               @click="saveCustomToolbar"
-              >保存</QBtn
+              >{{ t("common.save") }}</QBtn
             >
             <!-- close button -->
             <QBtn
@@ -38,7 +38,7 @@
               flat
               icon="close"
               color="display"
-              aria-label="ツールバーのカスタマイズを閉じる"
+              :aria-label="t('toolbarCustom.closeAria')"
               @click="finishOrNotDialog"
             />
           </QToolbar>
@@ -69,13 +69,13 @@
               </template>
             </Draggable>
             <div class="preview-toolbar-drag-hint">
-              ドラッグでボタンの並びを変更できます。
+              {{ t("toolbarCustom.dragHint") }}
             </div>
           </QToolbar>
           <div class="container">
             <BaseScrollArea>
               <div class="inner">
-                <h1 class="title">表示するボタン</h1>
+                <h1 class="title">{{ t("toolbarCustom.buttonsHeadline") }}</h1>
                 <div class="list">
                   <BaseRowCard
                     v-for="(desc, key) in usableButtonsDesc"
@@ -88,8 +88,8 @@
                   >
                     <BaseSwitch
                       :checked="toolbarButtons.includes(key)"
-                      checkedLabel="表示する"
-                      uncheckedLabel="表示しない"
+                      :checkedLabel="t('common.show')"
+                      :uncheckedLabel="t('common.hide')"
                     />
                   </BaseRowCard>
                 </div>
@@ -112,6 +112,7 @@ import BaseTooltip from "@/components/Base/BaseTooltip.vue";
 import { useStore } from "@/store";
 import type { ToolbarButtonTagType, ToolbarSettingType } from "@/type/preload";
 import { getToolbarButtonName } from "@/store/utility";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 
@@ -149,23 +150,21 @@ const toggleToolbarButtons = (key: ToolbarButtonTagType) => {
   }
 };
 
-const usableButtonsDesc: Record<ToolbarButtonTagType, string> = {
-  PLAY_CONTINUOUSLY:
-    "選択されているテキスト以降のすべてのテキストを読み上げます。",
-  STOP: "テキストが読み上げられているときに、それを止めます。",
-  EXPORT_AUDIO_SELECTED:
-    "選択されているテキストの読み上げを音声ファイルに書き出します。",
-  EXPORT_AUDIO_ALL:
-    "入力されているすべてのテキストの読み上げを音声ファイルに書き出します。",
-  EXPORT_AUDIO_CONNECT_ALL:
-    "入力されているすべてのテキストの読み上げを一つの音声ファイルに繋げて書き出します。",
-  SAVE_PROJECT: "プロジェクトを上書き保存します。",
-  UNDO: "操作を一つ戻します。",
-  REDO: "元に戻した操作をやり直します。",
-  IMPORT_TEXT: "テキストファイル(.txt)を読み込みます。",
-  EMPTY:
-    "これはボタンではありません。レイアウトの調整に使います。また、実際には表示されません。",
-};
+// Mô tả từng nút (computed để đổi theo ngôn ngữ)
+const usableButtonsDesc = computed<Record<ToolbarButtonTagType, string>>(
+  () => ({
+    PLAY_CONTINUOUSLY: t("toolbarCustom.descPLAY_CONTINUOUSLY"),
+    STOP: t("toolbarCustom.descSTOP"),
+    EXPORT_AUDIO_SELECTED: t("toolbarCustom.descEXPORT_AUDIO_SELECTED"),
+    EXPORT_AUDIO_ALL: t("toolbarCustom.descEXPORT_AUDIO_ALL"),
+    EXPORT_AUDIO_CONNECT_ALL: t("toolbarCustom.descEXPORT_AUDIO_CONNECT_ALL"),
+    SAVE_PROJECT: t("toolbarCustom.descSAVE_PROJECT"),
+    UNDO: t("toolbarCustom.descUNDO"),
+    REDO: t("toolbarCustom.descREDO"),
+    IMPORT_TEXT: t("toolbarCustom.descIMPORT_TEXT"),
+    EMPTY: t("toolbarCustom.descEMPTY"),
+  }),
+);
 
 const isChanged = computed(() => {
   const nowSetting = store.state.toolbarSetting;
@@ -200,9 +199,9 @@ watch(
 
 const applyDefaultSetting = async () => {
   const result = await store.actions.SHOW_CONFIRM_DIALOG({
-    title: "デフォルトに戻しますか？",
-    message: "ツールバーをデフォルトに戻します。",
-    actionName: "デフォルトに戻す",
+    title: t("common.resetToDefaultQuestion"),
+    message: t("toolbarCustom.resetMessage"),
+    actionName: t("common.resetToDefault"),
   });
   if (result === "OK") {
     toolbarButtons.value = [...defaultSetting];
@@ -218,10 +217,9 @@ const saveCustomToolbar = () => {
 const finishOrNotDialog = async () => {
   if (isChanged.value) {
     const result = await store.actions.SHOW_WARNING_DIALOG({
-      title: "カスタマイズを終了しますか？",
-      message:
-        "保存せずに終了すると、カスタマイズは破棄されてリセットされます。",
-      actionName: "終了する",
+      title: t("toolbarCustom.exitTitle"),
+      message: t("toolbarCustom.exitMessage"),
+      actionName: t("toolbarCustom.exitAction"),
     });
     if (result === "OK") {
       toolbarButtons.value = [...store.state.toolbarSetting];

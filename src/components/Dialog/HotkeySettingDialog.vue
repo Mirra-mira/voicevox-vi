@@ -9,14 +9,14 @@
     <QLayout container view="hHh Lpr lff" class="bg-background">
       <QHeader class="q-py-sm">
         <QToolbar>
-          <QToolbarTitle class="text-display"
-            >設定 / キー割り当て</QToolbarTitle
-          >
+          <QToolbarTitle class="text-display">{{
+            t("hotkey.title")
+          }}</QToolbarTitle>
           <QInput
             v-model="hotkeyFilter"
             hideBottomSpace
             dense
-            placeholder="検索"
+            :placeholder="t('hotkey.search')"
             color="display"
             class="q-mr-sm search-box"
           >
@@ -50,13 +50,16 @@
               <div class="table">
                 <div class="table-header">
                   <div class="table-cell"></div>
-                  <div class="table-cell">操作</div>
-                  <div class="table-cell">ショートカットキー</div>
+                  <div class="table-cell">{{ t("hotkey.action") }}</div>
+                  <div class="table-cell">{{ t("hotkey.shortcut") }}</div>
                 </div>
                 <div
                   v-for="hotkeySetting in hotkeySettings.filter(
                     (hotkeySetting) =>
                       hotkeySetting.action.includes(hotkeyFilter) ||
+                      getHotkeyActionDisplayName(hotkeySetting.action)
+                        .toLocaleLowerCase()
+                        .includes(hotkeyFilter.toLocaleLowerCase()) ||
                       hotkeySetting.combination
                         .toLocaleLowerCase()
                         .includes(hotkeyFilter.toLocaleLowerCase()),
@@ -66,7 +69,7 @@
                 >
                   <div class="table-cell"></div>
                   <div class="table-cell hotkey-name">
-                    {{ hotkeySetting.action }}
+                    {{ getHotkeyActionDisplayName(hotkeySetting.action) }}
                   </div>
                   <div class="table-cell key-button">
                     <BaseButton
@@ -90,7 +93,7 @@
                   <div class="table-cell icon-buttons">
                     <BaseIconButton
                       icon="settings_backup_restore"
-                      label="デフォルトに戻す"
+                      :label="t('hotkey.resetToDefault')"
                       :disabled="
                         checkHotkeyReadonly(hotkeySetting.action) ||
                         isDefaultCombination(hotkeySetting.action)
@@ -133,6 +136,8 @@ import {
   getDefaultHotkeySettings,
 } from "@/domain/hotkeyAction";
 import { isMac } from "@/helpers/platform";
+import { t } from "@/i18n";
+import { getHotkeyActionDisplayName } from "@/i18n/hotkeyActionName";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 
@@ -190,8 +195,8 @@ const deleteHotkey = (action: string) => {
 };
 
 const getHotkeyText = (action: string, combo: string) => {
-  if (checkHotkeyReadonly(action)) return "（読み取り専用）" + combo;
-  if (combo == "") return "未割り当て";
+  if (checkHotkeyReadonly(action)) return t("hotkey.readonly") + combo;
+  if (combo == "") return t("hotkey.unassigned");
   return combo;
 };
 
@@ -228,9 +233,11 @@ const isDefaultCombination = (action: string) => {
 
 const resetHotkey = async (action: string) => {
   const result = await store.actions.SHOW_CONFIRM_DIALOG({
-    title: "デフォルトに戻しますか？",
-    message: `${action}のショートカットキーをデフォルトに戻します。`,
-    actionName: "デフォルトに戻す",
+    title: t("hotkey.resetConfirmTitle"),
+    message: t("hotkey.resetConfirmMessage", {
+      action: getHotkeyActionDisplayName(action),
+    }),
+    actionName: t("hotkey.resetToDefault"),
   });
 
   if (result !== "OK") return;

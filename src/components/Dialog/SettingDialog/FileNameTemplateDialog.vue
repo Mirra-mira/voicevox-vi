@@ -2,12 +2,12 @@
   <QDialog v-model="dialogOpened" @beforeShow="initializeInput">
     <QCard class="q-pa-md dialog-card">
       <QCardSection>
-        <div class="text-h5">書き出しファイル名パターン</div>
+        <div class="text-h5">{{ t("fileNameTemplate.title") }}</div>
         <div class="text-body2 text-grey-8">
-          「$キャラ$」のようなタグを使って書き出すファイル名をカスタマイズできます。
+          {{ t("fileNameTemplate.hintTag") }}
         </div>
         <div class="text-body2 text-grey-8">
-          「$テキスト[20]$」のように[文字数]を付けると、その文字数で切り詰めます（1〜99）。
+          {{ t("fileNameTemplate.hintTruncate") }}
         </div>
       </QCardSection>
       <QCardActions class="setting-card q-px-md q-py-sm">
@@ -19,7 +19,7 @@
               dense
               outlined
               bgColor="background"
-              label="ファイル名パターン"
+              :label="t('fileNameTemplate.patternLabel')"
               :suffix="props.extension"
               :maxlength="maxLength"
               :error="hasError"
@@ -27,7 +27,7 @@
             >
               <template #after>
                 <QBtn
-                  label="デフォルトにリセット"
+                  :label="t('fileNameTemplate.resetToDefault')"
                   outline
                   textColor="display"
                   class="text-no-wrap q-mr-sm"
@@ -38,7 +38,7 @@
           </div>
         </div>
         <div class="text-body2 text-ellipsis">
-          出力例：{{ previewFileName }}
+          {{ t("fileNameTemplate.preview", { name: previewFileName }) }}
         </div>
         <div class="row full-width q-my-md">
           <QBtn
@@ -53,14 +53,14 @@
         </div>
         <div class="row full-width justify-end">
           <QBtn
-            label="キャンセル"
+            :label="t('common.cancel')"
             outline
             textColor="display"
             class="text-no-wrap text-bold q-mr-sm col-2"
             @click="dialogOpened = false"
           />
           <QBtn
-            label="確定"
+            :label="t('common.confirm')"
             unelevated
             color="primary"
             textColor="display-on-primary"
@@ -79,6 +79,7 @@ import { computed, ref, nextTick } from "vue";
 import { QInput } from "quasar";
 import { replaceTagIdToTagString, sanitizeFileName } from "@/store/utility";
 import { UnreachableError } from "@/type/utility";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 const props = defineProps<{
@@ -119,18 +120,24 @@ const invalidChar = computed(() => {
 });
 const errorMessage = computed(() => {
   if (temporaryTemplate.value === "") {
-    return "何か入力してください";
+    return t("fileNameTemplate.errorEmpty");
   }
 
   const result: string[] = [];
   if (invalidChar.value != undefined) {
-    result.push(`使用できない文字が含まれています：「${invalidChar.value}」`);
+    result.push(
+      t("fileNameTemplate.errorInvalidChar", { char: invalidChar.value }),
+    );
   }
   if (previewFileName.value.includes("$")) {
-    result.push(`不正なタグが存在するか、$が単体で含まれています`);
+    result.push(t("fileNameTemplate.errorInvalidTag"));
   }
   if (missingIndexTagString.value) {
-    result.push(`$${replaceTagIdToTagString["index"]}$は必須です`);
+    result.push(
+      t("fileNameTemplate.errorIndexRequired", {
+        tag: `$${replaceTagIdToTagString["index"]}$`,
+      }),
+    );
   }
   return result.join(", ");
 });

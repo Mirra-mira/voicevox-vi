@@ -7,9 +7,9 @@
   <UpdateNotificationDialog
     v-if="newUpdateResult.status == 'updateAvailable'"
     v-model:dialogOpened="dialogOpened"
-    title="エンジンアップデートのお知らせ"
-    description="「エンジンの管理」から最新バージョンにアップデートできます。"
-    updateButtonLabel="エンジンの管理を開く"
+    :title="t('updateNotification.engineTitle')"
+    :description="t('updateNotification.engineDescription')"
+    :updateButtonLabel="t('updateNotification.openEngineManage')"
     :latestVersion="newUpdateResult.latestVersion"
     :newUpdateInfos="newUpdateResult.newUpdateInfos"
     @skipThisVersionClick="handleSkipThisVersionClick"
@@ -24,6 +24,7 @@ import UpdateNotificationDialog from "./Presentation.vue";
 import { useFetchNewUpdateInfos } from "@/composables/useFetchNewUpdateInfos";
 import { useStore } from "@/store";
 import type { EngineId } from "@/type/preload";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened");
 const props = defineProps<{

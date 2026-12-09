@@ -2,15 +2,15 @@
   <QDialog ref="dialogRef" v-model="dialogOpened">
     <QCard class="q-py-sm q-px-md dialog-card">
       <QCardSection>
-        <div class="text-h5">音声書き出し</div>
+        <div class="text-h5">{{ t("exportSong.title") }}</div>
       </QCardSection>
 
       <QSeparator />
 
       <QCardSection>
         <BaseCell
-          title="書き出し方法"
-          description="すべてのトラックをまとめて１つの音声ファイルを書き出すか、トラックごとに音声ファイルを書き出すか選べます。"
+          :title="t('exportSong.methodTitle')"
+          :description="t('exportSong.methodDesc')"
         >
           <QBtnToggle
             v-model="exportTarget"
@@ -25,14 +25,14 @@
           />
         </BaseCell>
         <BaseCell
-          title="モノラルで書き出し"
-          description="ONの場合、パンが無効化され、1つのチャンネルにまとめられて書き出されます。"
+          :title="t('exportSong.monoTitle')"
+          :description="t('exportSong.monoDesc')"
         >
           <QToggle v-model="isMono" />
         </BaseCell>
         <BaseCell
-          title="音声のサンプリングレート"
-          description="音声のサンプリングレートを変更できます。"
+          :title="t('exportSong.samplingRateTitle')"
+          :description="t('exportSong.samplingRateDesc')"
         >
           <QSelect
             v-model="samplingRate"
@@ -44,8 +44,8 @@
           </QSelect>
         </BaseCell>
         <BaseCell
-          title="音声のビット深度"
-          description="音声のビット深度を変更できます。16bitは互換性が高く、32bit floatは高品質です。"
+          :title="t('exportSong.bitDepthTitle')"
+          :description="t('exportSong.bitDepthDesc')"
         >
           <QBtnToggle
             v-model="bitDepth"
@@ -61,14 +61,14 @@
           />
         </BaseCell>
         <BaseCell
-          title="音量を制限する"
-          description="ONの場合、音量が0dBを極力超えないように音声を調整します。"
+          :title="t('exportSong.limiterTitle')"
+          :description="t('exportSong.limiterDesc')"
         >
           <QToggle v-model="withLimiter" />
         </BaseCell>
         <BaseCell
-          title="適用するトラックパラメーター"
-          description="パン、ボリューム、ミュートのうち、どのパラメーターを書き出し時に適用するか選べます。"
+          :title="t('exportSong.trackParamsTitle')"
+          :description="t('exportSong.trackParamsDesc')"
         >
           <QOptionGroup
             v-model="withTrackParameters"
@@ -86,7 +86,7 @@
         <QBtn
           unelevated
           align="right"
-          label="キャンセル"
+          :label="t('common.cancel')"
           color="toolbar-button"
           textColor="toolbar-button-display"
           class="text-no-wrap text-bold q-mr-sm"
@@ -95,7 +95,7 @@
         <QBtn
           unelevated
           align="right"
-          label="書き出す"
+          :label="t('exportSong.export')"
           color="toolbar-button"
           textColor="toolbar-button-display"
           class="text-no-wrap text-bold q-mr-sm"
@@ -113,6 +113,7 @@ import { useDialogPluginComponent } from "quasar";
 import BaseCell from "./BaseCell.vue";
 import type { SongExportSetting, TrackParameters } from "@/store/type";
 import type { WavFormat } from "@/helpers/fileDataGenerator";
+import { t } from "@/i18n";
 
 export type ExportTarget = "master" | "stem";
 const { dialogRef, onDialogOK, onDialogCancel } = useDialogPluginComponent();
@@ -124,16 +125,16 @@ const emit = defineEmits<{
 }>();
 
 // 書き出し方法選択
-const exportTargets = [
+const exportTargets = computed(() => [
   {
-    label: "まとめる（ミックス）",
+    label: t("exportSong.mix"),
     value: "master",
   },
   {
-    label: "トラック別",
+    label: t("exportSong.stem"),
     value: "stem",
   },
-];
+]);
 const exportTarget = ref<ExportTarget>("master");
 
 // モノラル
@@ -171,16 +172,16 @@ const withTrackParameters = computed({
 });
 const trackParameterOptions = computed(() => [
   {
-    label: "パン",
+    label: t("exportSong.pan"),
     value: "pan",
     disable: isMono.value,
   },
   {
-    label: "ボリューム",
+    label: t("exportSong.volume"),
     value: "gain",
   },
   {
-    label: "ソロ・ミュート",
+    label: t("exportSong.soloMute"),
     value: "soloAndMute",
   },
 ]);

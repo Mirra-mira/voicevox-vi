@@ -15,7 +15,7 @@
           v-for="(info, infoIndex) of props.newUpdateInfos"
           :key="infoIndex"
         >
-          <h3>バージョン {{ info.version }}</h3>
+          <h3>{{ t("common.version", { version: info.version }) }}</h3>
           <ul>
             <template
               v-for="(item, descriptionIndex) of info.descriptions"
@@ -33,7 +33,7 @@
         <QSpace />
         <QBtn
           padding="xs md"
-          label="閉じる"
+          :label="t('common.close')"
           unelevated
           color="surface"
           textColor="display"
@@ -42,7 +42,7 @@
         />
         <QBtn
           padding="xs md"
-          label="このバージョンをスキップ"
+          :label="t('updateNotification.skipVersion')"
           unelevated
           color="surface"
           textColor="display"
@@ -71,6 +71,7 @@
 
 <script setup lang="ts">
 import type { UpdateInfo } from "@/type/preload";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 const props = defineProps<{

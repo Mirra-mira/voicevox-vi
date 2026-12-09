@@ -2,7 +2,7 @@
   <div v-if="selectedInfo == undefined" class="container">
     <BaseScrollArea>
       <div class="inner inner-list">
-        <h1 class="title">音声ライブラリの利用規約</h1>
+        <h1 class="title">{{ t("help.libraryTerms") }}</h1>
         <div class="list">
           <template
             v-for="(engineId, engineIndex) in sortedEngineInfos.map(
@@ -42,7 +42,7 @@
       <div class="inner">
         <div>
           <BaseButton
-            label="戻る"
+            :label="t('common.back')"
             icon="keyboard_arrow_left"
             @click="selectCharacterInfo(undefined)"
           />
@@ -74,6 +74,7 @@ import { useStore } from "@/store";
 import { useMarkdownIt } from "@/plugins/markdownItPlugin";
 import { EngineId, type SpeakerId } from "@/type/preload";
 import { getOrThrow } from "@/helpers/mapHelper";
+import { t } from "@/i18n";
 
 type DetailKey = { engine: EngineId; character: SpeakerId };
 

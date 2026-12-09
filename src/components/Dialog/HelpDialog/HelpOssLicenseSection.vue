@@ -2,7 +2,7 @@
   <div v-if="detailIndex == undefined" class="container">
     <BaseScrollArea>
       <div class="inner inner-list">
-        <h1 class="title">ライセンス情報</h1>
+        <h1 class="title">{{ t("help.license") }}</h1>
         <div class="list">
           <BaseRowCard
             v-for="(license, index) in props.licenses"
@@ -25,7 +25,7 @@
       <div class="inner">
         <div>
           <BaseButton
-            label="戻る"
+            :label="t('common.back')"
             icon="keyboard_arrow_left"
             @click="selectLicenseIndex(undefined)"
           />
@@ -43,6 +43,7 @@ import BaseRowCard from "@/components/Base/BaseRowCard.vue";
 import BaseButton from "@/components/Base/BaseButton.vue";
 import BaseScrollArea from "@/components/Base/BaseScrollArea.vue";
 import type { OssLicenseInfo } from "@/domain/staticAssets";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   licenses: OssLicenseInfo[];

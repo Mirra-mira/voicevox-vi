@@ -11,9 +11,9 @@
       <QPageContainer>
         <QHeader class="q-pa-sm">
           <QToolbar>
-            <QToolbarTitle class="text-display"
-              >読み方＆アクセント辞書</QToolbarTitle
-            >
+            <QToolbarTitle class="text-display">{{
+              t("dictionary.title")
+            }}</QToolbarTitle>
             <QSpace />
             <!-- close button -->
             <QBtn
@@ -21,7 +21,7 @@
               flat
               icon="close"
               color="display"
-              aria-label="辞書を閉じる"
+              :aria-label="t('dictionary.closeAria')"
               @click="closeDialog"
             />
           </QToolbar>
@@ -30,22 +30,22 @@
           <div>
             <QSpinner color="primary" size="2.5rem" />
             <div class="q-mt-xs">
-              <template v-if="loadingDictState === 'loading'"
-                >読み込み中・・・</template
-              >
-              <template v-if="loadingDictState === 'synchronizing'"
-                >同期中・・・</template
-              >
+              <template v-if="loadingDictState === 'loading'">{{
+                t("common.loading")
+              }}</template>
+              <template v-if="loadingDictState === 'synchronizing'">{{
+                t("dictionary.synchronizing")
+              }}</template>
             </div>
           </div>
         </div>
         <BaseNavigationView>
           <template #sidebar>
             <div class="list-header">
-              <div class="list-title">単語一覧</div>
+              <div class="list-title">{{ t("dictionary.wordList") }}</div>
               <BaseButton
-                label="追加"
-                aria-label="単語を追加"
+                :label="t('common.add')"
+                :aria-label="t('dictionary.addWordAria')"
                 icon="add"
                 :disabled="uiLocked"
                 @click="selectNewWord"
@@ -77,7 +77,7 @@
                       (currentWord?.type === 'edit' && currentWord.id === key)
                     "
                     icon="delete_outline"
-                    label="削除"
+                    :label="t('common.delete')"
                     :disabled="uiLocked"
                     @click.stop="deleteWord(key)"
                   />
@@ -123,6 +123,7 @@ import BaseButton from "@/components/Base/BaseButton.vue";
 import { useStore } from "@/store";
 import type { UserDictWord } from "@/openapi";
 import { UnreachableError } from "@/type/utility";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 const store = useStore();
@@ -184,8 +185,8 @@ const saveEditedWord = async () => {
     };
   } catch (e) {
     void store.actions.SHOW_ALERT_DIALOG({
-      title: "単語の更新に失敗しました",
-      message: "エンジンの再起動をお試しください。",
+      title: t("dictionary.updateFailed"),
+      message: t("common.tryRestartEngine"),
     });
     window.backend.logError(e);
     return false;
@@ -215,8 +216,8 @@ const saveNewWord = async () => {
     selectWord(wordUuid);
   } catch (e) {
     void store.actions.SHOW_ALERT_DIALOG({
-      title: "単語の登録に失敗しました",
-      message: "エンジンの再起動をお試しください。",
+      title: t("dictionary.registerFailed"),
+      message: t("common.tryRestartEngine"),
     });
     window.backend.logError(e);
     return;
@@ -239,10 +240,10 @@ const beforeMove = async (proceed: () => void) => {
   // 単語の変更時は、変更内容が有効でない場合は破棄されるので警告を表示する。
   if (currentWord.value.type === "new") {
     const result = await store.actions.SHOW_WARNING_DIALOG({
-      title: "単語の追加を破棄しますか？",
-      message: "変更を破棄すると、単語の追加はリセットされます。",
-      actionName: "破棄する",
-      cancel: "破棄しない",
+      title: t("dictionary.discardAddTitle"),
+      message: t("dictionary.discardAddMessage"),
+      actionName: t("common.discard"),
+      cancel: t("common.dontDiscard"),
       isWarningColorButton: true,
     });
     if (result === "OK") {
@@ -251,10 +252,10 @@ const beforeMove = async (proceed: () => void) => {
     }
   } else if (wordEditor.value.editState.type === "invalid") {
     const result = await store.actions.SHOW_WARNING_DIALOG({
-      title: "単語の変更をキャンセルしますか？",
-      message: "変更を破棄すると、現在の編集内容はリセットされます。",
-      actionName: "破棄する",
-      cancel: "破棄しない",
+      title: t("dictionary.discardEditTitle"),
+      message: t("dictionary.discardEditMessage"),
+      actionName: t("common.discard"),
+      cancel: t("common.dontDiscard"),
       isWarningColorButton: true,
     });
     if (result === "OK") {
@@ -303,8 +304,8 @@ const loadUserDict = async () => {
   } catch {
     loadingDictState.value = null;
     const result = await store.actions.SHOW_ALERT_DIALOG({
-      title: "辞書の取得に失敗しました",
-      message: "エンジンの再起動をお試しください。",
+      title: t("dictionary.loadFailed"),
+      message: t("common.tryRestartEngine"),
     });
     if (result === "OK") {
       dialogOpened.value = false;
@@ -316,8 +317,8 @@ const loadUserDict = async () => {
     await lockUiWhile(store.actions.SYNC_ALL_USER_DICT());
   } catch {
     await store.actions.SHOW_ALERT_DIALOG({
-      title: "辞書の同期に失敗しました",
-      message: "エンジンの再起動をお試しください。",
+      title: t("dictionary.syncFailed"),
+      message: t("common.tryRestartEngine"),
     });
   }
   loadingDictState.value = null;
@@ -340,11 +341,11 @@ const wordEditor = ref<InstanceType<typeof WordEditor>>();
 
 const deleteWord = async (id: string) => {
   const result = await store.actions.SHOW_WARNING_DIALOG({
-    title: "単語を削除しますか？",
-    message: "削除された単語は元に戻せません。",
-    actionName: "削除する",
+    title: t("dictionary.deleteTitle"),
+    message: t("dictionary.deleteMessage"),
+    actionName: t("common.deleteAction"),
     isWarningColorButton: true,
-    cancel: "削除しない",
+    cancel: t("common.dontDelete"),
   });
   if (result === "OK") {
     try {
@@ -358,8 +359,8 @@ const deleteWord = async (id: string) => {
       }
     } catch {
       void store.actions.SHOW_ALERT_DIALOG({
-        title: "単語の削除に失敗しました",
-        message: "エンジンの再起動をお試しください。",
+        title: t("dictionary.deleteFailed"),
+        message: t("common.tryRestartEngine"),
       });
       return;
     }

@@ -12,7 +12,8 @@
         <QToolbar>
           <div class="column">
             <QToolbarTitle class="text-display"
-              >設定 / デフォルトスタイル・試聴 /
+              >{{ t("common.settingsPrefix") }} /
+              {{ t("characterDialog.defaultStyleTitle") }} /
               {{ characterInfo.metas.speakerName }}</QToolbarTitle
             >
           </div>
@@ -22,7 +23,7 @@
           <div class="row items-center no-wrap">
             <QBtn
               unelevated
-              :label="isModified ? '保存' : '戻る'"
+              :label="isModified ? t('common.save') : t('common.back')"
               color="toolbar-button"
               textColor="toolbar-button-display"
               class="text-no-wrap"
@@ -128,6 +129,7 @@ import type {
   StyleId,
   StyleInfo,
 } from "@/type/preload";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 

@@ -1,20 +1,20 @@
 <template>
   <AcceptDialog
     v-model:dialogOpened="dialogOpened"
-    title="使いやすさ向上のためのお願い"
-    rejectLabel="拒否"
-    acceptLabel="許可"
-    heading="プライバシーポリシー"
+    :title="t('accept.telemetryTitle')"
+    :rejectLabel="t('accept.reject')"
+    :acceptLabel="t('accept.allow')"
+    :heading="t('accept.privacyPolicy')"
     :terms="privacyPolicy"
     @reject="handler(false)"
     @accept="handler(true)"
   >
-    <p>VOICEVOXはより使いやすいソフトウェアを目指して開発されています。</p>
+    <p>{{ t("accept.telemetry1") }}</p>
     <p>
-      ボタンの配置換えなどの方針を決める際は、各UIの利用率などの情報が重要になります。もしよろしければ、ソフトウェアの利用状況のデータ収集にご協力お願いします。
+      {{ t("accept.telemetry2") }}
     </p>
     <p>
-      （入力されたテキストデータや音声データの情報は収集しておりませんのでご安心ください。）
+      {{ t("accept.telemetry3") }}
     </p>
   </AcceptDialog>
 </template>
@@ -23,6 +23,7 @@
 import { ref, onMounted } from "vue";
 import AcceptDialog from "./AcceptDialog.vue";
 import { useStore } from "@/store";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 

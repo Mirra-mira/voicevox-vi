@@ -31,7 +31,7 @@
           icon="chevron_left"
           textColor="display"
           class="style-select-button"
-          aria-label="前のスタイル"
+          :aria-label="t('characterDialog.prevStyle')"
           @mouseenter="isHoverableItem = false"
           @mouseleave="isHoverableItem = true"
           @click.stop="
@@ -48,7 +48,7 @@
           icon="chevron_right"
           textColor="display"
           class="style-select-button"
-          aria-label="次のスタイル"
+          :aria-label="t('characterDialog.nextStyle')"
           @mouseenter="isHoverableItem = false"
           @mouseleave="isHoverableItem = true"
           @click.stop="
@@ -73,7 +73,9 @@
           "
           color="primary"
           class="voice-sample-btn"
-          :aria-label="`サンプルボイス${voiceSampleIndex + 1}`"
+          :aria-label="
+            t('characterDialog.sampleVoice', { n: voiceSampleIndex + 1 })
+          "
           @mouseenter="isHoverableItem = false"
           @mouseleave="isHoverableItem = true"
           @click.stop="
@@ -101,6 +103,7 @@ import type {
   StyleInfo,
 } from "@/type/preload";
 import { DEFAULT_STYLE_NAME } from "@/store/utility";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   characterInfo: CharacterInfo;

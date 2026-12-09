@@ -10,7 +10,9 @@
     <QLayout container view="hHh Lpr lff">
       <QHeader class="q-py-sm">
         <QToolbar>
-          <QToolbarTitle class="text-display">プリセットの管理</QToolbarTitle>
+          <QToolbarTitle class="text-display">{{
+            t("presetManage.title")
+          }}</QToolbarTitle>
 
           <QSpace />
 
@@ -28,7 +30,7 @@
         <QPage class="main">
           <BaseNavigationView>
             <template #sidebar>
-              <div class="list-title">プリセット一覧</div>
+              <div class="list-title">{{ t("presetManage.listTitle") }}</div>
               <Draggable
                 class="list-draggable"
                 :modelValue="previewPresetList"
@@ -47,7 +49,7 @@
                       <div class="listitem-icon">
                         <BaseIconButton
                           icon="delete_outline"
-                          label="削除"
+                          :label="t('common.delete')"
                           @click="deletePreset(item.key)"
                         />
                       </div>
@@ -64,7 +66,9 @@
                       {{ selected.preset.name }}
                     </h2>
                     <div class="preset-field">
-                      <label for="preset-name">プリセット名</label>
+                      <label for="preset-name">{{
+                        t("presetManage.presetName")
+                      }}</label>
                       <BaseTextField
                         id="preset-name"
                         :modelValue="selected.preset.name"
@@ -91,7 +95,9 @@
                     <template
                       v-if="shouldShowMorphing || selected.preset.morphingInfo"
                     >
-                      <h3 class="parameter-headline">モーフィング</h3>
+                      <h3 class="parameter-headline">
+                        {{ t("talk.morphing") }}
+                      </h3>
                       <div class="mophing-style">
                         <CharacterButton
                           :selectedVoice="
@@ -117,7 +123,7 @@
                           {{
                             morphingTargetCharacterInfo
                               ? morphingTargetCharacterInfo.metas.speakerName
-                              : "未設定"
+                              : t("common.notSet")
                           }}
                         </span>
                         <span
@@ -133,7 +139,7 @@
                         v-if="selected.preset.morphingInfo"
                         v-model="selected.preset.morphingInfo.rate"
                         sliderKey="morphingRate"
-                        label="割合"
+                        :label="t('talk.ratio')"
                         :min="SLIDER_PARAMETERS.morphingRate.min()"
                         :max="SLIDER_PARAMETERS.morphingRate.max()"
                         :step="SLIDER_PARAMETERS.morphingRate.step()"
@@ -176,6 +182,7 @@ import { SLIDER_PARAMETERS } from "@/store/utility";
 import { cloneWithUnwrapProxy } from "@/helpers/cloneWithUnwrapProxy";
 import { debounce } from "@/helpers/timer";
 import { UnreachableError } from "@/type/utility";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 
@@ -211,15 +218,16 @@ const previewPresetList = computed(() =>
 );
 
 type ParameterType = Exclude<PresetSliderKey, "morphingRate">;
-const parameterLabels: Record<ParameterType, string> = {
-  speedScale: "話速",
-  pitchScale: "音高",
-  intonationScale: "抑揚",
-  volumeScale: "音量",
-  pauseLengthScale: "間の長さ",
-  prePhonemeLength: "開始無音",
-  postPhonemeLength: "終了無音",
-};
+// Tên thông số (computed để đổi theo ngôn ngữ), dùng chung bản dịch với màn hình Nói
+const parameterLabels = computed<Record<ParameterType, string>>(() => ({
+  speedScale: t("talk.speedScale"),
+  pitchScale: t("talk.pitchScale"),
+  intonationScale: t("talk.intonationScale"),
+  volumeScale: t("talk.volumeScale"),
+  pauseLengthScale: t("talk.pauseLengthScale"),
+  prePhonemeLength: t("talk.prePhonemeLength"),
+  postPhonemeLength: t("talk.postPhonemeLength"),
+}));
 
 const selected = ref<undefined | { key: PresetKey; preset: Preset }>();
 
@@ -279,9 +287,11 @@ const reorderPreset = (featurePresetList: (Preset & { key: PresetKey })[]) => {
 
 const deletePreset = async (key: PresetKey) => {
   const result = await store.actions.SHOW_WARNING_DIALOG({
-    title: "プリセットを削除しますか？",
-    message: `プリセット "${presetItems.value[key].name}" を削除します。`,
-    actionName: "削除する",
+    title: t("presetManage.deleteTitle"),
+    message: t("presetManage.deleteMessage", {
+      name: presetItems.value[key].name,
+    }),
+    actionName: t("common.deleteAction"),
     isWarningColorButton: true,
   });
   if (result === "OK") {

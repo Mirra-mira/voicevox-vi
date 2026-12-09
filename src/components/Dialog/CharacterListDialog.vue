@@ -19,8 +19,8 @@
           <div class="column">
             <QToolbarTitle class="text-display">{{
               hasNewCharacter
-                ? "追加キャラクターの紹介"
-                : "設定 / キャラクター＆スタイルの管理"
+                ? t("characterDialog.newCharacters")
+                : `${t("common.settingsPrefix")} / ${t("characterDialog.manageTitle")}`
             }}</QToolbarTitle>
           </div>
 
@@ -29,7 +29,7 @@
           <div class="row items-center no-wrap">
             <QBtn
               unelevated
-              label="完了"
+              :label="t('common.done')"
               color="toolbar-button"
               textColor="toolbar-button-display"
               class="text-no-wrap"
@@ -46,12 +46,20 @@
             <BaseScrollArea :key="styleType">
               <div class="inner">
                 <div class="header">
-                  <span class="title">キャラクター一覧</span>
+                  <span class="title">{{
+                    t("characterDialog.characterList")
+                  }}</span>
                   <div class="header-controls">
-                    サンプル音声
+                    {{ t("characterDialog.sampleAudio") }}
                     <BaseToggleGroup v-model="styleType" type="single">
-                      <BaseToggleGroupItem label="トーク" value="talk" />
-                      <BaseToggleGroupItem label="ソング" value="singerLike" />
+                      <BaseToggleGroupItem
+                        :label="t('characterDialog.talk')"
+                        value="talk"
+                      />
+                      <BaseToggleGroupItem
+                        :label="t('characterDialog.song')"
+                        value="singerLike"
+                      />
                     </BaseToggleGroup>
                   </div>
                 </div>
@@ -77,7 +85,9 @@
               </div>
             </BaseScrollArea>
             <div class="character-order-container">
-              <div class="character-order-headline">キャラクター並び替え</div>
+              <div class="character-order-headline">
+                {{ t("characterDialog.order") }}
+              </div>
               <BaseScrollArea>
                 <Draggable
                   v-model="characterOrder"
@@ -117,6 +127,7 @@ import type {
 } from "@/type/preload";
 import { filterCharacterInfosByStyleType } from "@/store/utility";
 import { debounce } from "@/helpers/timer";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 const props = defineProps<{

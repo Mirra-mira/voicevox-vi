@@ -12,8 +12,8 @@
           <div class="column">
             <QToolbarTitle class="text-display">{{
               hasNewCharacter
-                ? "追加キャラクターの紹介"
-                : "設定 / キャラクター並び替え・試聴"
+                ? t("characterDialog.newCharacters")
+                : `${t("common.settingsPrefix")} / ${t("characterDialog.orderAndListenTitle")}`
             }}</QToolbarTitle>
           </div>
 
@@ -22,7 +22,7 @@
           <div class="row items-center no-wrap">
             <QBtn
               unelevated
-              label="完了"
+              :label="t('common.done')"
               color="toolbar-button"
               textColor="toolbar-button-display"
               class="text-no-wrap"
@@ -47,7 +47,9 @@
       <QPageContainer>
         <QPage class="main">
           <div class="character-items-container">
-            <span class="text-h6 q-py-md">サンプルボイス一覧</span>
+            <span class="text-h6 q-py-md">{{
+              t("characterDialog.sampleVoiceList")
+            }}</span>
             <div>
               <CharacterTryListenCard
                 v-for="characterInfo of characterInfos"
@@ -69,7 +71,7 @@
 
           <div class="character-order-container">
             <div class="text-subtitle1 text-weight-bold text-center q-py-md">
-              キャラクター並び替え
+              {{ t("characterDialog.order") }}
             </div>
             <Draggable
               v-model="characterOrder"
@@ -114,6 +116,7 @@ import type {
   StyleId,
   StyleInfo,
 } from "@/type/preload";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 const props = defineProps<{

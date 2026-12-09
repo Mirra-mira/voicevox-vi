@@ -8,7 +8,7 @@
   >
     <QCard class="q-py-sm q-px-md">
       <QCardSection align="center">
-        <div class="text-h6">ショートカットキーを入力してください</div>
+        <div class="text-h6">{{ t("hotkey.pressKeys") }}</div>
       </QCardSection>
       <QCardSection align="center">
         <template v-for="(hotkey, index) in lastRecord.split(' ')" :key="index">
@@ -24,17 +24,17 @@
         <span v-if="lastRecord !== '' && confirmBtnEnabled"> +</span>
         <div v-if="duplicatedHotkey != undefined" class="text-warning q-mt-lg">
           <div class="text-warning">
-            ショートカットキーが次の操作と重複しています
+            {{ t("hotkey.duplicated") }}
           </div>
           <div class="q-mt-sm text-weight-bold text-warning">
-            「{{ duplicatedHotkey.action }}」
+            「{{ getHotkeyActionDisplayName(duplicatedHotkey.action) }}」
           </div>
         </div>
       </QCardSection>
       <QCardActions align="center">
         <QBtn
           padding="xs md"
-          label="キャンセル"
+          :label="t('common.cancel')"
           unelevated
           color="surface"
           textColor="display"
@@ -43,7 +43,7 @@
         />
         <QBtn
           padding="xs md"
-          label="ショートカットキーを未割り当てにする"
+          :label="t('hotkey.unassign')"
           unelevated
           color="surface"
           textColor="display"
@@ -67,7 +67,7 @@
         <QBtn
           v-else
           padding="xs md"
-          label="上書きする"
+          :label="t('hotkey.overwrite')"
           unelevated
           color="primary"
           textColor="display-on-primary"
@@ -83,6 +83,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { HotkeyCombination } from "@/domain/hotkeyAction";
+import { t } from "@/i18n";
+import { getHotkeyActionDisplayName } from "@/i18n/hotkeyActionName";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 const props = defineProps<{

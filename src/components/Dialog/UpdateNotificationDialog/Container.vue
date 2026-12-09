@@ -7,9 +7,9 @@
   <UpdateNotificationDialog
     v-if="newUpdateResult.status == 'updateAvailable'"
     v-model:dialogOpened="dialogOpened"
-    title="アップデートのお知らせ"
-    description="公式サイトから最新バージョンをダウンロードできます。"
-    updateButtonLabel="公式サイトを開く"
+    :title="t('updateNotification.title')"
+    :description="t('updateNotification.description')"
+    :updateButtonLabel="t('updateNotification.openSite')"
     :latestVersion="newUpdateResult.latestVersion"
     :newUpdateInfos="newUpdateResult.newUpdateInfos"
     @skipThisVersionClick="handleSkipThisVersionClick"
@@ -25,6 +25,7 @@ import { useFetchNewUpdateInfos } from "@/composables/useFetchNewUpdateInfos";
 import { useStore } from "@/store";
 import { UrlString } from "@/type/preload";
 import { getAppInfos } from "@/domain/appInfo";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened");
 const props = defineProps<{

@@ -1,16 +1,16 @@
 <template>
   <AcceptDialog
     v-model:dialogOpened="dialogOpened"
-    title="利用規約に関するお知らせ"
-    rejectLabel="同意せずに終了"
-    acceptLabel="同意して使用開始"
-    heading="利用規約"
+    :title="t('accept.termsTitle')"
+    :rejectLabel="t('accept.termsReject')"
+    :acceptLabel="t('accept.termsAccept')"
+    :heading="t('accept.terms')"
     :terms
     @reject="handler(false)"
     @accept="handler(true)"
   >
     <p>
-      多くの人が安心して VOICEVOX を使えるよう、利用規約への同意をお願いします。
+      {{ t("accept.termsMessage") }}
     </p>
   </AcceptDialog>
 </template>
@@ -19,6 +19,7 @@
 import { ref, onMounted } from "vue";
 import AcceptDialog from "./AcceptDialog.vue";
 import { useStore } from "@/store";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 

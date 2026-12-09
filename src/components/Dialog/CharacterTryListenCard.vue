@@ -16,11 +16,11 @@
       <BaseIconButton
         v-if="characterInfo.metas.styles.length > 1"
         icon="chevron_left"
-        label="前のスタイル"
+        :label="t('characterDialog.prevStyle')"
         @click.stop="rollStyleIndex(speakerUuid, -1)"
       />
       <div v-else></div>
-      <BaseTooltip label="サンプルボイスを再生">
+      <BaseTooltip :label="t('characterDialog.playSample')">
         <BaseButton
           :icon="
             playing != undefined &&
@@ -36,7 +36,7 @@
       <BaseIconButton
         v-if="characterInfo.metas.styles.length > 1"
         icon="chevron_right"
-        label="次のスタイル"
+        :label="t('characterDialog.nextStyle')"
         @click.stop="rollStyleIndex(speakerUuid, 1)"
       />
     </div>
@@ -56,6 +56,7 @@ import type {
   StyleInfo,
 } from "@/type/preload";
 import { DEFAULT_STYLE_NAME } from "@/store/utility";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   characterInfo: CharacterInfo;

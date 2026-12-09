@@ -22,7 +22,8 @@
         <QToolbar>
           <div class="column">
             <QToolbarTitle class="text-display"
-              >設定 / デフォルトスタイル・試聴</QToolbarTitle
+              >{{ t("common.settingsPrefix") }} /
+              {{ t("characterDialog.defaultStyleTitle") }}</QToolbarTitle
             >
           </div>
 
@@ -31,7 +32,7 @@
           <div class="row items-center no-wrap">
             <QBtn
               unelevated
-              label="完了"
+              :label="t('common.done')"
               color="toolbar-button"
               textColor="toolbar-button-display"
               class="text-no-wrap"
@@ -82,12 +83,12 @@
                         ? selectedStyles[speaker.metas.speakerUuid].styleName
                         : DEFAULT_STYLE_NAME
                     }}</span
-                    ><span class="text-caption"
-                      >全{{
-                        characterInfosMap[speaker.metas.speakerUuid].metas
-                          .styles.length
-                      }}スタイル</span
-                    >
+                    ><span class="text-caption">{{
+                      t("characterDialog.styleCount", {
+                        n: characterInfosMap[speaker.metas.speakerUuid].metas
+                          .styles.length,
+                      })
+                    }}</span>
                   </div>
                 </div>
               </QItem>
@@ -105,6 +106,7 @@ import DefaultStyleSelectDialog from "./OldDefaultStyleSelectDialog.vue";
 import { useStore } from "@/store";
 import { DEFAULT_STYLE_NAME } from "@/store/utility";
 import { type CharacterInfo, SpeakerId, type StyleInfo } from "@/type/preload";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>("dialogOpened", { default: false });
 

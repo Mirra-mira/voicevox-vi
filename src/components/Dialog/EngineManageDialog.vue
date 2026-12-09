@@ -11,7 +11,9 @@
       <QPageContainer>
         <QHeader class="q-pa-sm">
           <QToolbar>
-            <QToolbarTitle class="text-display">エンジンの管理</QToolbarTitle>
+            <QToolbarTitle class="text-display">{{
+              t("engineManage.title")
+            }}</QToolbarTitle>
             <QSpace />
             <!-- close button -->
             <QBtn
@@ -28,12 +30,12 @@
           <div class="q-pa-md">
             <QSpinner color="primary" size="2.5rem" />
             <div class="q-mt-xs">
-              <template v-if="uiLockedState === 'addingEngine'"
-                >追加中・・・</template
-              >
-              <template v-if="uiLockedState === 'deletingEngine'"
-                >削除中・・・</template
-              >
+              <template v-if="uiLockedState === 'addingEngine'">{{
+                t("engineManage.adding")
+              }}</template>
+              <template v-if="uiLockedState === 'deletingEngine'">{{
+                t("engineManage.deleting")
+              }}</template>
             </div>
           </div>
         </div>
@@ -41,9 +43,9 @@
           <template #sidebar>
             <div v-if="isAddingEngine" class="list-disable-overlay" />
             <div class="list-header">
-              <div class="list-title">エンジン一覧</div>
+              <div class="list-title">{{ t("engineManage.engineList") }}</div>
               <BaseButton
-                label="追加"
+                :label="t('common.add')"
                 icon="add"
                 :disable="uiLocked"
                 @click="toAddEngineState"
@@ -87,17 +89,23 @@
           <div v-if="isAddingEngine" class="detail">
             <BaseScrollArea>
               <div class="inner">
-                <div class="title">エンジンの追加</div>
+                <div class="title">{{ t("engineManage.addEngine") }}</div>
                 <BaseToggleGroup v-model="engineLoaderType" type="single">
-                  <BaseToggleGroupItem label="VVPPファイル" value="vvpp" />
-                  <BaseToggleGroupItem label="既存エンジン" value="dir" />
+                  <BaseToggleGroupItem
+                    :label="t('engineManage.vvppFile')"
+                    value="vvpp"
+                  />
+                  <BaseToggleGroupItem
+                    :label="t('engineManage.existingEngine')"
+                    value="dir"
+                  />
                 </BaseToggleGroup>
                 <section v-if="engineLoaderType === 'vvpp'" class="section">
-                  <div>VVPPファイルでエンジンをインストールします。</div>
+                  <div>{{ t("engineManage.vvppDesc") }}</div>
                   <div class="flex-row">
                     <BaseTextField
                       v-model="vvppFilePath"
-                      placeholder="VVPPファイルの場所"
+                      :placeholder="t('engineManage.vvppPlaceholder')"
                       readonly
                       :hasError="
                         newEngineDirValidationState != undefined &&
@@ -116,18 +124,18 @@
                       </template>
                     </BaseTextField>
                     <BaseButton
-                      label="ファイル選択"
+                      :label="t('engineManage.selectFile')"
                       icon="folder_open"
                       @click="selectVvppFile"
                     />
                   </div>
                 </section>
                 <section v-if="engineLoaderType === 'dir'" class="section">
-                  <div>PC内にあるエンジンを追加します。</div>
+                  <div>{{ t("engineManage.dirDesc") }}</div>
                   <div class="flex-row">
                     <BaseTextField
                       v-model="newEngineDir"
-                      placeholder="エンジンフォルダの場所"
+                      :placeholder="t('engineManage.dirPlaceholder')"
                       readonly
                       :hasError="
                         newEngineDirValidationState != undefined &&
@@ -146,16 +154,19 @@
                       </template>
                     </BaseTextField>
                     <BaseButton
-                      label="フォルダ選択"
+                      :label="t('engineManage.selectFolder')"
                       icon="folder_open"
                       @click="selectEngineDir"
                     />
                   </div>
                 </section>
                 <div class="footer">
-                  <BaseButton label="キャンセル" @click="toInitialState" />
                   <BaseButton
-                    label="追加"
+                    :label="t('common.cancel')"
+                    @click="toInitialState"
+                  />
+                  <BaseButton
+                    :label="t('common.add')"
                     icon="add"
                     variant="primary"
                     :disabled="!canAddEngine"
@@ -182,10 +193,12 @@
                 <section class="section">
                   <ul>
                     <li>
-                      バージョン：{{
-                        engineVersions[selectedId]
-                          ? engineVersions[selectedId]
-                          : "（取得に失敗しました）"
+                      {{
+                        t("engineManage.version", {
+                          version: engineVersions[selectedId]
+                            ? engineVersions[selectedId]
+                            : t("engineManage.fetchFailed"),
+                        })
                       }}
                     </li>
                     <li>
@@ -197,12 +210,12 @@
                         target="_blank"
                         >{{ engineManifests[selectedId].url }}</a
                       >
-                      <span v-else>（取得に失敗しました）</span>
+                      <span v-else>{{ t("engineManage.fetchFailed") }}</span>
                     </li>
                   </ul>
                 </section>
                 <section class="section">
-                  <div class="headline">機能</div>
+                  <div class="headline">{{ t("engineManage.features") }}</div>
                   <ul
                     v-if="
                       engineManifests[selectedId] &&
@@ -218,14 +231,16 @@
                       :class="value ? '' : 'text-warning'"
                     >
                       {{ getFeatureName(feature) }}：{{
-                        value ? "対応" : "非対応"
+                        value
+                          ? t("engineManage.supported")
+                          : t("engineManage.unsupported")
                       }}
                     </li>
                   </ul>
-                  <span v-else>（取得に失敗しました）</span>
+                  <span v-else>{{ t("engineManage.fetchFailed") }}</span>
                 </section>
                 <section class="section">
-                  <div class="headline">場所</div>
+                  <div class="headline">{{ t("engineManage.location") }}</div>
                   <div class="flex-row">
                     <BaseTextField
                       v-model="engineDir"
@@ -234,7 +249,7 @@
                     />
                     <BaseButton
                       icon="folder_open"
-                      label="フォルダを開く"
+                      :label="t('engineManage.openFolder')"
                       :disabled="uiLocked || !engineInfos[selectedId].path"
                       @click="openSelectedEngineDirectory"
                     />
@@ -242,14 +257,14 @@
                 </section>
                 <div class="footer">
                   <BaseButton
-                    label="削除"
+                    :label="t('common.delete')"
                     icon="delete_outline"
                     :disabled="uiLocked || engineInfos[selectedId].isDefault"
                     variant="danger"
                     @click="deleteEngine"
                   />
                   <BaseButton
-                    label="再起動"
+                    :label="t('engineManage.restart')"
                     icon="refresh"
                     :disabled="
                       uiLocked || engineStates[selectedId] === 'STARTING'
@@ -281,6 +296,7 @@ import type { SupportedFeatures } from "@/openapi/models/SupportedFeatures";
 import { useEngineIcons } from "@/composables/useEngineIcons";
 import { errorToMessage } from "@/helpers/errorHelper";
 import { ExhaustiveError } from "@/type/utility";
+import { t } from "@/i18n";
 
 type EngineLoaderType = "dir" | "vvpp";
 
@@ -357,13 +373,13 @@ const selectedId = ref<EngineId | undefined>(undefined);
 
 const engineDir = computed(() => {
   if (selectedId.value == undefined) throw new Error("engine is not selected");
-  return engineInfos.value[selectedId.value]?.path || "（組み込み）";
+  return engineInfos.value[selectedId.value]?.path || t("engineManage.builtIn");
 });
 
 const getEngineTypeName = (name: string) => {
   const engineTypeMap = {
-    default: "デフォルトエンジン",
-    plugin: "追加エンジン",
+    default: t("engineManage.typeDefault"),
+    plugin: t("engineManage.typePlugin"),
   };
   return engineTypeMap[name as keyof typeof engineTypeMap];
 };
@@ -371,20 +387,20 @@ const getEngineTypeName = (name: string) => {
 const getFeatureName = (name: keyof SupportedFeatures) => {
   const featureNameMap: { [key in keyof Required<SupportedFeatures>]: string } =
     {
-      adjustMoraPitch: "モーラごとの音高の調整",
-      adjustPhonemeLength: "音素ごとの長さの調整",
-      adjustSpeedScale: "全体の話速の調整",
-      adjustPitchScale: "全体の音高の調整",
-      adjustIntonationScale: "全体の抑揚の調整",
-      adjustVolumeScale: "全体の音量の調整",
-      adjustPauseLength: "句読点などの無音時間の調整",
-      interrogativeUpspeak: "疑問文の自動調整",
-      synthesisMorphing: "2種類のスタイルでモーフィングした音声を合成",
-      sing: "歌唱音声合成",
-      manageLibrary: "音声ライブラリのインストール・アンインストール",
-      returnResourceUrl: "キャラクター情報のリソースをURLで返送",
-      applyKatakanaEnglish: "未知の英単語をカタカナ読みに変換",
-      streamingSynthesis: "音声を生成しながら再生",
+      adjustMoraPitch: t("engineManage.featureAdjustMoraPitch"),
+      adjustPhonemeLength: t("engineManage.featureAdjustPhonemeLength"),
+      adjustSpeedScale: t("engineManage.featureAdjustSpeedScale"),
+      adjustPitchScale: t("engineManage.featureAdjustPitchScale"),
+      adjustIntonationScale: t("engineManage.featureAdjustIntonationScale"),
+      adjustVolumeScale: t("engineManage.featureAdjustVolumeScale"),
+      adjustPauseLength: t("engineManage.featureAdjustPauseLength"),
+      interrogativeUpspeak: t("engineManage.featureInterrogativeUpspeak"),
+      synthesisMorphing: t("engineManage.featureSynthesisMorphing"),
+      sing: t("engineManage.featureSing"),
+      manageLibrary: t("engineManage.featureManageLibrary"),
+      returnResourceUrl: t("engineManage.featureReturnResourceUrl"),
+      applyKatakanaEnglish: t("engineManage.featureApplyKatakanaEnglish"),
+      streamingSynthesis: t("engineManage.featureStreamingSynthesis"),
     };
   return featureNameMap[name];
 };
@@ -393,11 +409,11 @@ const getEngineDirValidationMessage = (result: EngineDirValidationResult) => {
   const messageMap: {
     [key in EngineDirValidationResult]: string | undefined;
   } = {
-    directoryNotFound: "フォルダが見つかりませんでした。",
-    notADirectory: "フォルダではありません。",
-    manifestNotFound: "engine_manifest.jsonが見つかりませんでした。",
-    invalidManifest: "engine_manifest.jsonの内容が不正です。",
-    alreadyExists: "同じIDのエンジンが既に登録されています。",
+    directoryNotFound: t("engineManage.errorDirectoryNotFound"),
+    notADirectory: t("engineManage.errorNotADirectory"),
+    manifestNotFound: t("engineManage.errorManifestNotFound"),
+    invalidManifest: t("engineManage.errorInvalidManifest"),
+    alreadyExists: t("engineManage.errorAlreadyExists"),
     ok: undefined,
   };
   return messageMap[result];
@@ -405,10 +421,9 @@ const getEngineDirValidationMessage = (result: EngineDirValidationResult) => {
 
 const addEngine = async () => {
   const result = await store.actions.SHOW_WARNING_DIALOG({
-    title: "エンジンを追加しますか？",
-    message:
-      "この操作はコンピュータに損害を与える可能性があります。エンジンの配布元が信頼できない場合は追加しないでください。",
-    actionName: "追加する",
+    title: t("engineManage.addTitle"),
+    message: t("engineManage.addWarning"),
+    actionName: t("common.addAction"),
   });
   if (result === "OK") {
     if (engineLoaderType.value === "dir") {
@@ -419,9 +434,7 @@ const addEngine = async () => {
         }),
       );
 
-      void requireReload(
-        "エンジンを追加しました。反映には再読み込みが必要です。",
-      );
+      void requireReload(t("engineManage.added"));
     } else {
       try {
         await lockUi(
@@ -429,13 +442,11 @@ const addEngine = async () => {
           store.actions.INSTALL_VVPP_ENGINE(vvppFilePath.value),
         );
 
-        void requireReload(
-          "エンジンを追加しました。反映には再読み込みが必要です。",
-        );
+        void requireReload(t("engineManage.added"));
       } catch (e) {
         console.error(e);
         void store.actions.SHOW_ALERT_DIALOG({
-          title: "エンジンの追加に失敗しました",
+          title: t("engineManage.addFailed"),
           message: errorToMessage(e),
         });
       }
@@ -454,9 +465,9 @@ const deleteEngine = async () => {
   }
 
   const result = await store.actions.SHOW_WARNING_DIALOG({
-    title: "エンジンを削除しますか？",
-    message: "選択中のエンジンを削除します。",
-    actionName: "削除する",
+    title: t("engineManage.deleteTitle"),
+    message: t("engineManage.deleteMessage"),
+    actionName: t("common.deleteAction"),
     isWarningColorButton: true,
   });
   if (result === "OK") {
@@ -471,9 +482,7 @@ const deleteEngine = async () => {
             engineDir,
           }),
         );
-        void requireReload(
-          "エンジンを削除しました。反映には再読み込みが必要です。",
-        );
+        void requireReload(t("engineManage.deleted"));
         break;
       }
       case "vvpp": {
@@ -482,11 +491,11 @@ const deleteEngine = async () => {
             "deletingEngine",
             store.actions.UNINSTALL_VVPP_ENGINE(engineId),
           );
-          void requireReload("エンジンの削除には再読み込みが必要です。");
+          void requireReload(t("engineManage.deleteNeedsReload"));
         } catch (e) {
           console.error(e);
           void store.actions.SHOW_ALERT_DIALOG({
-            title: "エンジンの削除に失敗しました",
+            title: t("engineManage.deleteFailed"),
             message: errorToMessage(e),
           });
         }
@@ -518,10 +527,10 @@ const restartSelectedEngine = () => {
 
 const requireReload = async (message: string) => {
   const result = await store.actions.SHOW_CONFIRM_DIALOG({
-    title: "再読み込みしますか？",
+    title: t("engineManage.reloadTitle"),
     message: message,
-    actionName: "再読み込みする",
-    cancel: "後で",
+    actionName: t("engineManage.reloadAction"),
+    cancel: t("engineManage.later"),
     isPrimaryColorButton: true,
   });
   toInitialState();
@@ -536,7 +545,7 @@ const newEngineDir = ref("");
 const newEngineDirValidationState = ref<EngineDirValidationResult | null>(null);
 const selectEngineDir = async () => {
   const path = await window.backend.showOpenDirectoryDialog({
-    title: "エンジンのフォルダを選択",
+    title: t("engineManage.selectFolderTitle"),
   });
   if (path) {
     newEngineDir.value = path;
@@ -555,7 +564,7 @@ const selectEngineDir = async () => {
 const vvppFilePath = ref("");
 const selectVvppFile = async () => {
   const path = await window.backend.showOpenFileDialog({
-    title: "vvppファイルを選択",
+    title: t("engineManage.selectVvppTitle"),
     name: "VOICEVOX Plugin Package",
     mimeType: "application/octet-stream",
     extensions: ["vvpp", "vvppp"],

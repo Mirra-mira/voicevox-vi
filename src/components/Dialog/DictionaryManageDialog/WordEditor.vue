@@ -2,30 +2,30 @@
   <div class="detail">
     <BaseScrollArea>
       <div class="inner">
-        <h2 v-if="props.isNew" class="title">新しい単語の追加</h2>
-        <h2 v-else class="title">単語の編集</h2>
+        <h2 v-if="props.isNew" class="title">{{ t("dictionary.newWord") }}</h2>
+        <h2 v-else class="title">{{ t("dictionary.editWord") }}</h2>
         <div class="form-row">
-          <h3 class="headline">単語</h3>
-          <div>単語は全角と半角は区別しません。</div>
+          <h3 class="headline">{{ t("dictionary.word") }}</h3>
+          <div>{{ t("dictionary.wordHint") }}</div>
           <BaseTextField
             ref="surfaceInput"
             v-model="surface"
-            ariaLabel="単語"
+            :ariaLabel="t('dictionary.word')"
             :disabled="uiLocked"
             :hasError="surface.length === 0"
             @change="surface = convertHankakuToZenkaku(surface)"
             @enterkeydown="yomiInput?.focus()"
           >
-            <template #error>単語は必須です。</template>
+            <template #error>{{ t("dictionary.wordRequired") }}</template>
           </BaseTextField>
         </div>
         <div class="form-row">
-          <h3 class="headline">読み</h3>
-          <div>読みに使える文字はひらがなとカタカナのみです。</div>
+          <h3 class="headline">{{ t("dictionary.yomi") }}</h3>
+          <div>{{ t("dictionary.yomiHint") }}</div>
           <BaseTextField
             ref="yomiInput"
             v-model="temporaryYomi"
-            ariaLabel="読み"
+            :ariaLabel="t('dictionary.yomi')"
             :disabled="uiLocked"
             :hasError="
               temporaryYomi.length === 0 || !isOnlyHiraOrKana(temporaryYomi)
@@ -33,21 +33,21 @@
             @change="setYomi(temporaryYomi)"
           >
             <template v-if="temporaryYomi.length === 0" #error>
-              読みは必須です。
+              {{ t("dictionary.yomiRequired") }}
             </template>
             <template v-else-if="!isOnlyHiraOrKana(temporaryYomi)" #error>
-              ひらがなとカタカナ以外の文字が入力されています。
+              {{ t("dictionary.yomiInvalid") }}
             </template>
           </BaseTextField>
         </div>
         <div class="form-row">
-          <h3 class="headline">アクセント調整</h3>
+          <h3 class="headline">{{ t("dictionary.accent") }}</h3>
           <div>
-            語尾のアクセントを考慮するため、「が」が自動で挿入されます。
+            {{ t("dictionary.accentHint") }}
           </div>
           <div>
             <BaseButton
-              :label="nowPlaying ? '停止' : '再生'"
+              :label="nowPlaying ? t('common.stop') : t('common.play')"
               :disabled="uiLocked || nowGenerating || accentPhrase == undefined"
               :icon="nowPlaying ? 'stop' : 'play_arrow'"
               @click="nowPlaying ? stop() : play()"
@@ -91,13 +91,13 @@
           </div>
         </div>
         <div class="form-row">
-          <h3 class="headline">単語優先度</h3>
+          <h3 class="headline">{{ t("dictionary.priority") }}</h3>
           <div>
             <div>
-              単語を登録しても反映されない場合は優先度を高くしてください。
+              {{ t("dictionary.priorityHint1") }}
             </div>
             <div>
-              高くしすぎると意図しない箇所にも反映されることがあります。
+              {{ t("dictionary.priorityHint2") }}
             </div>
           </div>
           <div>
@@ -109,20 +109,24 @@
               showStepMarkers
             />
             <div class="slider-label">
-              <span>低い</span>
-              <span>標準</span>
-              <span>高い</span>
+              <span>{{ t("dictionary.priorityLow") }}</span>
+              <span>{{ t("dictionary.priorityNormal") }}</span>
+              <span>{{ t("dictionary.priorityHigh") }}</span>
             </div>
           </div>
         </div>
       </div>
     </BaseScrollArea>
     <footer v-if="props.isNew" class="footer">
-      <BaseButton :disabled="uiLocked" label="リセット" @click="resetInputs" />
+      <BaseButton
+        :disabled="uiLocked"
+        :label="t('common.reset')"
+        @click="resetInputs"
+      />
       <BaseButton
         :disabled="uiLocked || !isValid"
         variant="primary"
-        label="追加"
+        :label="t('common.add')"
         @click="saveNewWord"
       />
     </footer>
@@ -148,6 +152,7 @@ import { playAudioStream } from "@/store/audioPlayer";
 import { AbortableMutex } from "@/helpers/abortableMutex";
 import { WavStream } from "@/domain/wavStream";
 import { UnreachableError } from "@/type/utility";
+import { t } from "@/i18n";
 
 const store = useStore();
 
@@ -361,8 +366,8 @@ const play = async () => {
   } catch (e) {
     window.backend.logError(e);
     void store.actions.SHOW_ALERT_DIALOG({
-      title: "プレビューに失敗しました",
-      message: "エンジンの再起動をお試しください。",
+      title: t("dictionary.previewFailed"),
+      message: t("common.tryRestartEngine"),
     });
   } finally {
     nowGenerating.value = false;

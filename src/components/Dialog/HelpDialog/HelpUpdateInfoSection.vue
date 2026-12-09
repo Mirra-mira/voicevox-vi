@@ -3,18 +3,22 @@
     <BaseScrollArea>
       <div class="inner">
         <BaseDocumentView>
-          <h1>アップデート履歴</h1>
+          <h1>{{ t("help.updateHistory") }}</h1>
           <div v-if="props.isUpdateAvailable" class="info">
             <div class="info-title">
-              最新バージョン {{ props.latestVersion }} が見つかりました
+              {{
+                t("help.latestFound", { version: props.latestVersion ?? "" })
+              }}
             </div>
-            <a :href="props.downloadLink" target="_blank">ダウンロードページ</a>
+            <a :href="props.downloadLink" target="_blank">{{
+              t("help.downloadPage")
+            }}</a>
           </div>
           <template
             v-for="(info, infoIndex) of props.updateInfos"
             :key="infoIndex"
           >
-            <h2>バージョン {{ info.version }}</h2>
+            <h2>{{ t("common.version", { version: info.version }) }}</h2>
             <ul>
               <li
                 v-for="(item, descriptionIndex) of info.descriptions"
@@ -23,7 +27,9 @@
                 {{ item }}
               </li>
             </ul>
-            <h3 v-if="info.contributors.length > 0">貢献者リスト</h3>
+            <h3 v-if="info.contributors.length > 0">
+              {{ t("help.contributors") }}
+            </h3>
             <p>
               <template
                 v-for="(item, contributorIndex) of info.contributors"
@@ -46,6 +52,7 @@
 import BaseScrollArea from "@/components/Base/BaseScrollArea.vue";
 import BaseDocumentView from "@/components/Base/BaseDocumentView.vue";
 import type { UpdateInfo } from "@/type/preload";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   /** isUpdateAvailableがtrueのときのみ使う */

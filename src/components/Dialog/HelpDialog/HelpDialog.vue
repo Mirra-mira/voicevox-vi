@@ -11,7 +11,7 @@
         <QHeader class="q-pa-sm">
           <QToolbar>
             <QToolbarTitle class="text-display">
-              ヘルプ /
+              {{ t("help.title") }} /
               {{ selectedPage.parent ? selectedPage.parent + " / " : ""
               }}{{ selectedPage.name }}
             </QToolbarTitle>
@@ -23,7 +23,7 @@
               class="text-no-wrap text-bold q-mr-sm"
               @click="openLogDirectory"
             >
-              ログフォルダを開く
+              {{ t("help.openLogFolder") }}
             </QBtn>
             <!-- close button -->
             <QBtn
@@ -31,7 +31,7 @@
               flat
               icon="close"
               color="display"
-              aria-label="ヘルプを閉じる"
+              :aria-label="t('help.closeAria')"
               @click="dialogOpened = false"
             />
           </QToolbar>
@@ -87,6 +87,7 @@ import { useFetchNewUpdateInfos } from "@/composables/useFetchNewUpdateInfos";
 import { createLogger } from "@/helpers/log";
 import { getAppInfos } from "@/domain/appInfo";
 import type { OssLicenseInfo } from "@/domain/staticAssets";
+import { t } from "@/i18n";
 
 /** `createPageItem`以外でPageItemを作れないようにするための印 */
 const pageItemBrand = Symbol("PageItem");
@@ -164,7 +165,7 @@ const pagedata = computed(() => {
   const data: PageData[] = [
     createPageItem({
       type: "item",
-      name: "ソフトウェアの利用規約",
+      name: t("help.softwareTerms"),
       component: MarkdownView,
       props: {
         markdown: policy.value,
@@ -172,13 +173,13 @@ const pagedata = computed(() => {
     }),
     createPageItem({
       type: "item",
-      name: "音声ライブラリの利用規約",
+      name: t("help.libraryTerms"),
       component: LibraryPolicy,
       props: {},
     }),
     createPageItem({
       type: "item",
-      name: "使い方",
+      name: t("help.howToUse"),
       component: MarkdownView,
       props: {
         markdown: howToUse.value,
@@ -186,7 +187,7 @@ const pagedata = computed(() => {
     }),
     createPageItem({
       type: "item",
-      name: "開発コミュニティ",
+      name: t("help.community"),
       component: MarkdownView,
       props: {
         markdown: ossCommunityInfos.value,
@@ -194,7 +195,7 @@ const pagedata = computed(() => {
     }),
     createPageItem({
       type: "item",
-      name: "ライセンス情報",
+      name: t("help.license"),
       component: OssLicense,
       props: {
         licenses: licenses.value ?? [],
@@ -202,7 +203,7 @@ const pagedata = computed(() => {
     }),
     createPageItem({
       type: "item",
-      name: "アップデート情報",
+      name: t("help.updateInfo"),
       component: UpdateInfo,
       props: {
         downloadLink: import.meta.env.VITE_OFFICIAL_WEBSITE_URL,
@@ -220,7 +221,7 @@ const pagedata = computed(() => {
     }),
     createPageItem({
       type: "item",
-      name: "よくあるご質問",
+      name: t("help.faq"),
       component: MarkdownView,
       props: {
         markdown: qAndA.value,
@@ -228,7 +229,7 @@ const pagedata = computed(() => {
     }),
     createPageItem({
       type: "item",
-      name: "お問い合わせ",
+      name: t("help.contact"),
       component: MarkdownView,
       props: {
         markdown: contact.value,
@@ -250,7 +251,7 @@ const pagedata = computed(() => {
       },
       createPageItem({
         type: "item",
-        name: "エンジンの利用規約",
+        name: t("help.engineTerms"),
         parent: manifest.name,
         component: MarkdownView,
         props: {
@@ -259,7 +260,7 @@ const pagedata = computed(() => {
       }),
       createPageItem({
         type: "item",
-        name: "ライセンス情報",
+        name: t("help.license"),
         parent: manifest.name,
         component: OssLicense,
         props: {
@@ -268,7 +269,7 @@ const pagedata = computed(() => {
       }),
       createPageItem({
         type: "item",
-        name: "アップデート情報",
+        name: t("help.updateInfo"),
         parent: manifest.name,
         component: UpdateInfo,
         props: {

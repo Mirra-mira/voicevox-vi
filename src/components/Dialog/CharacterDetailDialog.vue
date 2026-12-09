@@ -11,7 +11,8 @@
       <QHeader class="q-py-sm">
         <QToolbar>
           <QToolbarTitle class="text-display"
-            >設定 / キャラクター＆スタイルの管理 /
+            >{{ t("common.settingsPrefix") }} /
+            {{ t("characterDialog.manageTitle") }} /
             {{ characterInfo.metas.speakerName }}</QToolbarTitle
           >
 
@@ -19,7 +20,7 @@
 
           <QBtn
             unelevated
-            label="戻る"
+            :label="t('common.back')"
             color="toolbar-button"
             textColor="toolbar-button-display"
             class="text-no-wrap"
@@ -39,10 +40,16 @@
                     {{ characterInfo.metas.speakerName }}
                   </h1>
                   <section class="section">
-                    <h2 class="headline">デフォルトスタイル</h2>
+                    <h2 class="headline">
+                      {{ t("characterDialog.defaultStyle") }}
+                    </h2>
                     <div>
-                      デフォルトスタイル：{{
-                        characterInfo.metas.styles[selectedStyleIndex].styleName
+                      {{
+                        t("characterDialog.defaultStyleValue", {
+                          name:
+                            characterInfo.metas.styles[selectedStyleIndex]
+                              .styleName ?? "",
+                        })
                       }}
                     </div>
                     <div class="style-grid">
@@ -82,7 +89,11 @@
                                 ? 'stop'
                                 : 'play_arrow'
                             "
-                            :label="`サンプルボイス${voiceSampleIndex + 1}`"
+                            :label="
+                              t('characterDialog.sampleVoice', {
+                                n: voiceSampleIndex + 1,
+                              })
+                            "
                             @click.stop="
                               playing != undefined &&
                               characterInfo.metas.speakerUuid ===
@@ -102,7 +113,7 @@
                     </div>
                   </section>
                   <section class="section">
-                    <h2 class="headline">利用規約</h2>
+                    <h2 class="headline">{{ t("accept.terms") }}</h2>
                     <BaseDocumentView class="character-policy">
                       <!-- eslint-disable-next-line vue/no-v-html -->
                       <div v-html="policyHtml"></div>
@@ -134,6 +145,7 @@ import type {
   StyleInfo,
 } from "@/type/preload";
 import { debounce } from "@/helpers/timer";
+import { t } from "@/i18n";
 
 const dialogOpened = defineModel<boolean>({ default: false });
 
