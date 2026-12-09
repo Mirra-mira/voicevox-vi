@@ -137,6 +137,10 @@ export const api: Sandbox = {
   openLogDirectory() {
     throw new Error(`Not supported on Browser version: openLogDirectory`);
   },
+  translateText() {
+    // Bản trình duyệt không gọi được DeepL (bị chặn CORS), nút dịch cũng bị ẩn
+    throw new Error(`Not supported on Browser version: translateText`);
+  },
   /* eslint-enable no-console */
   engineInfos() {
     return Promise.resolve([defaultEngine]);

@@ -5,6 +5,7 @@ import { hasSupportedGpu } from "../device";
 import { getConfigManager } from "../electronConfig";
 import { getEngineAndVvppController } from "../engineAndVvppController";
 import { writeFileSafely } from "../fileHelper";
+import { translateWithDeepL } from "../deepl";
 import { type IpcMainHandle, registerIpcMainHandle } from "../ipc";
 import { getAppStateController } from "../appStateController";
 import type { IpcIHData } from "../ipcType";
@@ -269,6 +270,10 @@ class IpcMainHandleManager {
 
       OPEN_LOG_DIRECTORY: () => {
         void shell.openPath(app.getPath("logs"));
+      },
+
+      TRANSLATE_TEXT: (_, { text, apiKey }) => {
+        return translateWithDeepL({ text, apiKey });
       },
 
       ENGINE_INFOS: () => {

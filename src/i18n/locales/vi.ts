@@ -165,6 +165,13 @@ export const vi: MessageSchema = {
       "Chọn hiển thị cách đọc trong khung chỉnh chi tiết bằng kana hay romaji (chữ Latin).",
     readingDisplayKana: "Kana",
     readingDisplayRomaji: "Romaji",
+    translationHeadline: "Dịch thuật",
+    translationTitle: "Nút dịch sang tiếng Nhật (DeepL)",
+    translationDesc:
+      "Khi BẬT, mỗi ô văn bản có thêm nút dịch: câu bạn nhập (ví dụ tiếng Việt) được DeepL dịch sang tiếng Nhật, câu gốc được giữ lại làm ghi chú. Lưu ý: văn bản sẽ được gửi tới máy chủ của DeepL.",
+    deeplApiKeyTitle: "DeepL API key",
+    deeplApiKeyDesc:
+      "Nhập API key lấy từ trang tài khoản DeepL (key gói Free có đuôi :fx). Key được lưu trong file cài đặt trên máy này.",
     themeTitle: "Chủ đề",
     themeDesc: "Chọn màu sắc của trình chỉnh sửa.",
     fontTitle: "Phông chữ",
@@ -292,6 +299,16 @@ export const vi: MessageSchema = {
     pauseLengthScale: "Khoảng nghỉ",
     prePhonemeLength: "Khoảng lặng đầu",
     postPhonemeLength: "Khoảng lặng cuối",
+    translate: "Dịch sang tiếng Nhật",
+    translateFailedTitle: "Dịch thất bại",
+    translateNoApiKey:
+      "Chưa nhập DeepL API key. Hãy nhập trong Cài đặt > Tùy chọn > Dịch thuật.",
+    translateErrorInvalidKey:
+      "API key không đúng. Hãy kiểm tra lại trong Cài đặt.",
+    translateErrorQuota: "Đã dùng hết hạn mức ký tự dịch của tháng này.",
+    translateErrorNetwork:
+      "Không kết nối được tới DeepL. Hãy kiểm tra kết nối mạng.",
+    translateErrorUnknown: "Đã xảy ra lỗi không xác định.",
   },
 
   // ===== Tên nút trên thanh công cụ (key = ToolbarButtonTagType) =====

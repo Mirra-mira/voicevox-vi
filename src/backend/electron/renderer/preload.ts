@@ -172,6 +172,10 @@ const api: Sandbox = {
     void ipcRendererInvokeProxy.OPEN_LOG_DIRECTORY();
   },
 
+  translateText: async ({ text, apiKey }) => {
+    return await ipcRendererInvokeProxy.TRANSLATE_TEXT({ text, apiKey });
+  },
+
   engineInfos: () => {
     return ipcRendererInvokeProxy.ENGINE_INFOS();
   },

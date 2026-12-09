@@ -7,6 +7,7 @@ import type {
   MessageBoxReturnValue,
   NativeThemeType,
   ToolbarSettingType,
+  TranslateErrorCode,
   UrlString,
 } from "@/type/preload";
 import type { AltPortInfos } from "@/store/type";
@@ -134,6 +135,11 @@ export type IpcIHData = {
   OPEN_LOG_DIRECTORY: {
     args: [];
     return: void;
+  };
+
+  TRANSLATE_TEXT: {
+    args: [obj: { text: string; apiKey: string }];
+    return: Result<string, TranslateErrorCode>;
   };
 
   ENGINE_INFOS: {

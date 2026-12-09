@@ -86,6 +86,22 @@
         >
           {{ audioDuration.toFixed(2) }}s
         </div>
+        <!-- Nút dịch sang tiếng Nhật (DeepL).
+             @mousedown.prevent: giữ con trỏ trong ô, tránh ô bị blur và gửi câu tiếng Việt cho engine trước khi dịch -->
+        <QBtn
+          v-if="showTranslateButton"
+          round
+          flat
+          icon="translate"
+          size="0.8rem"
+          :loading="isTranslating"
+          :disable="uiLocked"
+          :aria-label="t('talk.translate')"
+          @mousedown.prevent
+          @click="translateAudioText"
+        >
+          <QTooltip :delay="500">{{ t("talk.translate") }}</QTooltip>
+        </QBtn>
         <QBtn
           v-if="enableDeleteButton"
           round
@@ -119,8 +135,14 @@ import CharacterButton from "@/components/CharacterButton.vue";
 import type { MenuItemButton, MenuItemSeparator } from "@/components/Menu/type";
 import ContextMenu from "@/components/Menu/ContextMenu/Container.vue";
 import { useStore } from "@/store";
-import { t } from "@/i18n";
-import type { AudioKey, SplitTextWhenPasteType, Voice } from "@/type/preload";
+import { t, type MessageKey } from "@/i18n";
+import type {
+  AudioKey,
+  SplitTextWhenPasteType,
+  TranslateErrorCode,
+  Voice,
+} from "@/type/preload";
+import { isElectron } from "@/helpers/platform";
 import { SelectionHelperForQInput } from "@/helpers/SelectionHelperForQInput";
 import { findNearestRemainingAudioKey } from "@/store/command";
 import { isOnCommandOrCtrlKeyDown } from "@/store/utility";
@@ -328,6 +350,60 @@ const pushAudioTextIfNeeded = async (event?: KeyboardEvent) => {
       audioKey: props.audioKey,
       text: audioTextBuffer.value,
     });
+  }
+};
+
+// ===== Dịch sang tiếng Nhật bằng DeepL =====
+// Chỉ hiện ở bản Electron (trình duyệt không gọi được DeepL) và khi đã bật trong Cài đặt
+const showTranslateButton = computed(
+  () => isElectron && store.state.enableTranslation,
+);
+const isTranslating = ref(false);
+const translateErrorMessageKeys = {
+  INVALID_API_KEY: "talk.translateErrorInvalidKey",
+  QUOTA_EXCEEDED: "talk.translateErrorQuota",
+  NETWORK_ERROR: "talk.translateErrorNetwork",
+  UNKNOWN: "talk.translateErrorUnknown",
+} as const satisfies Record<TranslateErrorCode, MessageKey>;
+const showTranslateError = (messageKey: MessageKey) => {
+  void store.actions.SHOW_ALERT_DIALOG({
+    title: t("talk.translateFailedTitle"),
+    message: t(messageKey),
+  });
+};
+const translateAudioText = async () => {
+  // Nếu đầu ô đã có ghi chú [câu gốc] từ lần dịch trước thì dịch lại câu gốc đó
+  // → có thể sửa câu tiếng Việt trong ghi chú rồi bấm dịch lại
+  const memoMatch = /^\[([^\]]*)\]/.exec(audioTextBuffer.value);
+  const source = (memoMatch ? memoMatch[1] : audioTextBuffer.value).trim();
+  if (source === "") return;
+
+  const apiKey = store.state.deeplApiKey;
+  if (apiKey === "") {
+    showTranslateError("talk.translateNoApiKey");
+    return;
+  }
+
+  isTranslating.value = true;
+  try {
+    const result = await window.backend.translateText({ text: source, apiKey });
+    if (!result.ok) {
+      window.backend.logWarn(result.error);
+      showTranslateError(translateErrorMessageKeys[result.code]);
+      return;
+    }
+    // Giữ câu gốc làm ghi chú [..] (không được đọc) nếu tính năng ghi chú đang bật.
+    // Bỏ dấu [ ] trong câu gốc vì chúng sẽ làm hỏng cú pháp ghi chú.
+    const newText = store.state.enableMemoNotation
+      ? `[${source.replace(/[[\]]/g, "")}]${result.value}`
+      : result.value;
+    setAudioTextBuffer(newText);
+    await pushAudioTextIfNeeded();
+  } catch (e) {
+    window.backend.logError(e);
+    showTranslateError("talk.translateErrorUnknown");
+  } finally {
+    isTranslating.value = false;
   }
 };
 

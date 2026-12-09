@@ -109,6 +109,11 @@ export interface Sandbox {
   logWarn(...params: unknown[]): void;
   logInfo(...params: unknown[]): void;
   openLogDirectory(): void;
+  /** Dịch văn bản sang tiếng Nhật bằng DeepL (chỉ có ở bản Electron) */
+  translateText(obj: {
+    text: string;
+    apiKey: string;
+  }): Promise<Result<string, TranslateErrorCode>>;
   engineInfos(): Promise<EngineInfo[]>;
   restartEngine(engineId: EngineId): Promise<void>;
   openEngineDirectory(engineId: EngineId): void;
@@ -195,6 +200,13 @@ export type ActivePointScrollMode = "CONTINUOUSLY" | "PAGE" | "OFF";
 export type SplitTextWhenPasteType = "PERIOD_AND_NEW_LINE" | "NEW_LINE" | "OFF";
 
 export type EditorFontType = "default" | "os";
+
+// Mã lỗi khi dịch bằng DeepL
+export type TranslateErrorCode =
+  | "INVALID_API_KEY" // key sai (HTTP 403)
+  | "QUOTA_EXCEEDED" // hết hạn mức ký tự trong tháng (HTTP 456)
+  | "NETWORK_ERROR" // không kết nối được tới DeepL
+  | "UNKNOWN";
 
 // Ngôn ngữ hiển thị của UI (i18n): ja = tiếng Nhật, vi = tiếng Việt
 export type LanguageType = "ja" | "vi";
@@ -385,6 +397,8 @@ export const rootMiscSettingSchema = z.object({
   editorFont: z.enum(["default", "os"]).default("default"),
   language: z.enum(["ja", "vi"]).default("ja"), // ngôn ngữ hiển thị UI
   readingDisplayMode: z.enum(["kana", "romaji"]).default("kana"), // cách hiển thị cách đọc trong khung chỉnh chi tiết
+  enableTranslation: z.boolean().default(false), // bật nút dịch sang tiếng Nhật (DeepL)
+  deeplApiKey: z.string().default(""), // API key của DeepL (lưu trong file cài đặt trên máy)
   showTextLineNumber: z.boolean().default(false),
   showAddAudioItemButton: z.boolean().default(true),
   splitTextWhenPaste: z

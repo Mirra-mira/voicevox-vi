@@ -163,6 +163,13 @@ export const ja = {
       "詳細調整欄の読みをカナとローマ字のどちらで表示するかを選べます。",
     readingDisplayKana: "カナ",
     readingDisplayRomaji: "ローマ字",
+    translationHeadline: "翻訳",
+    translationTitle: "日本語への翻訳ボタン (DeepL)",
+    translationDesc:
+      "ONの場合、テキスト欄に翻訳ボタンが表示され、入力した文章をDeepLで日本語に翻訳します。元の文章はメモとして残ります。テキストはDeepLのサーバーに送信されます。",
+    deeplApiKeyTitle: "DeepL APIキー",
+    deeplApiKeyDesc:
+      "DeepLのアカウントページで取得したAPIキーを入力してください。キーはこのパソコンの設定ファイルに保存されます。",
     themeTitle: "テーマ",
     themeDesc: "エディタの色を選べます。",
     fontTitle: "フォント",
@@ -289,6 +296,16 @@ export const ja = {
     pauseLengthScale: "間の長さ",
     prePhonemeLength: "開始無音",
     postPhonemeLength: "終了無音",
+    translate: "日本語に翻訳",
+    translateFailedTitle: "翻訳に失敗しました",
+    translateNoApiKey:
+      "DeepLのAPIキーが設定されていません。設定 > オプション > 翻訳 で入力してください。",
+    translateErrorInvalidKey:
+      "APIキーが正しくありません。設定を確認してください。",
+    translateErrorQuota: "今月の翻訳可能な文字数の上限に達しました。",
+    translateErrorNetwork:
+      "DeepLに接続できませんでした。インターネット接続を確認してください。",
+    translateErrorUnknown: "予期しないエラーが発生しました。",
   },
 
   // ===== Tên nút trên thanh công cụ (key = ToolbarButtonTagType) =====

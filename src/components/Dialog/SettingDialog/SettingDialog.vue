@@ -487,6 +487,41 @@
                 </BaseRowCard>
               </div>
 
+              <!-- Thẻ Dịch thuật (DeepL). Chỉ có ở bản Electron vì trình duyệt không gọi được DeepL -->
+              <div v-if="isElectron" class="setting-card">
+                <h5 class="headline">
+                  {{ t("settings.translationHeadline") }}
+                </h5>
+                <ToggleCell
+                  :title="t('settings.translationTitle')"
+                  :description="t('settings.translationDesc')"
+                  :modelValue="enableTranslation"
+                  @update:modelValue="changeEnableTranslation"
+                />
+                <QSlideTransition>
+                  <!-- q-slide-transitionはheightだけをアニメーションするのでdivで囲う -->
+                  <div v-show="enableTranslation" class="transition-container">
+                    <BaseRowCard
+                      :title="t('settings.deeplApiKeyTitle')"
+                      :description="t('settings.deeplApiKeyDesc')"
+                    >
+                      <!-- type="password" để key không hiện rõ trên màn hình; debounce để không lưu file mỗi lần gõ phím -->
+                      <QInput
+                        :modelValue="deeplApiKey"
+                        type="password"
+                        dense
+                        outlined
+                        :debounce="500"
+                        style="width: 320px"
+                        @update:modelValue="
+                          changeDeeplApiKey(String($event ?? '').trim())
+                        "
+                      />
+                    </BaseRowCard>
+                  </div>
+                </QSlideTransition>
+              </div>
+
               <!-- Experimental Card -->
               <div class="setting-card">
                 <h5 class="headline">
@@ -584,7 +619,7 @@ import type {
 } from "@/type/preload";
 import { createLogger } from "@/helpers/log";
 import { useRootMiscSetting } from "@/composables/useRootMiscSetting";
-import { isProduction } from "@/helpers/platform";
+import { isElectron, isProduction } from "@/helpers/platform";
 import { ExhaustiveError } from "@/type/utility";
 
 type SamplingRateOption = EngineSettingType["outputSamplingRate"];
@@ -716,6 +751,22 @@ const [readingDisplayMode, changeReadingDisplayMode] = useRootMiscSetting(
   store,
   "readingDisplayMode",
 );
+
+// Dịch thuật (DeepL)
+const [enableTranslation, _changeEnableTranslation] = useRootMiscSetting(
+  store,
+  "enableTranslation",
+);
+const [deeplApiKey, changeDeeplApiKey] = useRootMiscSetting(
+  store,
+  "deeplApiKey",
+);
+const changeEnableTranslation = (value: boolean) => {
+  _changeEnableTranslation(value);
+  // Câu gốc được giữ trong ghi chú [..], nên khi bật dịch thì bật luôn tính năng ghi chú
+  // (nếu không, phần [..] sẽ bị đọc thành tiếng)
+  if (value) changeEnableMemoNotation(true);
+};
 
 const [streamingMode, changeStreamingMode] = useRootMiscSetting(
   store,
