@@ -16,7 +16,7 @@ Bản gốc chỉ có giao diện tiếng Nhật. Bản fork này giúp người
   Phần này chỉ đổi cách hiển thị, không đổi cách đọc.
 - **Nút dịch sang tiếng Nhật (DeepL)**: gõ tiếng Việt vào ô văn bản, bấm nút dịch để chuyển sang tiếng Nhật.
   Câu gốc được giữ lại dưới dạng ghi chú `[...]`, phần này không được đọc lên.
-  Cần [khóa API DeepL Free](https://www.deepl.com/pro-api) (miễn phí 500.000 ký tự/tháng). Bật trong `Cài đặt` → `Dịch thuật`, chỉ có ở bản desktop.
+  Cần khóa API DeepL. Xem [Dùng nút dịch DeepL](#dùng-nút-dịch-deepl).
 
 Những thứ **cố ý giữ tiếng Nhật**:
 
@@ -79,6 +79,54 @@ Bạn có thể chép cả thư mục này ra chỗ khác và tạo shortcut ra 
 
 - App không có chữ ký số, nên lần đầu mở Windows có thể cảnh báo: bấm **More info → Run anyway**.
 - Mỗi lần cập nhật code, chạy lại 2 lệnh trên.
+
+## Dùng nút dịch DeepL
+
+VOICEVOX chỉ đọc được tiếng Nhật. Nút dịch giúp bạn viết câu bằng tiếng Việt (hoặc ngôn ngữ khác), rồi để DeepL dịch sang tiếng Nhật ngay trong ô văn bản.
+Tính năng này chỉ có ở bản desktop (Electron), không có ở bản trình duyệt.
+
+### 1. Lấy khóa API (miễn phí)
+
+1. Đăng ký tài khoản **DeepL API Free** tại [deepl.com/pro-api](https://www.deepl.com/pro-api).
+   Gói Free cho dịch 500.000 ký tự mỗi tháng. Lúc đăng ký DeepL có thể yêu cầu thẻ để xác minh, nhưng gói Free không bị tính phí.
+2. Vào trang tài khoản DeepL, mục **API Keys**, sao chép khóa. Khóa của gói Free có đuôi `:fx`.
+
+> [!CAUTION]
+> Khóa API giống như mật khẩu. Đừng đưa nó vào code, file `.env` hay commit lên GitHub.
+> Bạn chỉ cần nhập khóa trong app; app lưu nó trong file cài đặt trên máy bạn (`%APPDATA%\voicevox-vi\config.json`).
+
+### 2. Bật tính năng
+
+Mở `Cài đặt` → `Tùy chọn`, kéo xuống phần `Dịch thuật`:
+
+1. Bật **Nút dịch sang tiếng Nhật (DeepL)**. Khi bật, app cũng tự bật **Tính năng ghi chú** (`[...]`) để giữ câu gốc.
+2. Dán khóa vào ô **DeepL API key**.
+
+### 3. Cách dùng
+
+1. Gõ câu vào ô văn bản, ví dụ `Xin chào, rất vui được gặp bạn`.
+2. Bấm nút dịch (biểu tượng chữ A/文) ở ô đó. Nội dung ô sẽ thành:
+
+   ```text
+   [Xin chào, rất vui được gặp bạn]こんにちは、お会いできてうれしいです
+   ```
+
+   Phần trong `[...]` là câu gốc, chỉ để ghi chú và **không được đọc lên**. VOICEVOX chỉ đọc phần tiếng Nhật phía sau.
+3. Nếu sửa câu gốc trong `[...]` rồi bấm dịch lại, app sẽ dịch lại từ câu gốc và thay phần tiếng Nhật.
+
+Kết quả dịch là văn bản bình thường, nên bạn vẫn sửa tay phần tiếng Nhật được nếu muốn đổi cách nói.
+
+### Lỗi thường gặp
+
+| Thông báo | Nguyên nhân / cách xử lý |
+| --- | --- |
+| Chưa nhập DeepL API key | Nhập khóa trong `Cài đặt` → `Tùy chọn` → `Dịch thuật`. |
+| API key không đúng | Khóa sai hoặc đã bị thu hồi. Sao chép lại khóa từ trang tài khoản DeepL. |
+| Đã dùng hết hạn mức ký tự | Đã dùng hết 500.000 ký tự của tháng. Chờ sang tháng sau hoặc nâng cấp gói. |
+| Không kết nối được tới DeepL | Kiểm tra mạng Internet, tường lửa hoặc proxy. |
+
+> [!NOTE]
+> Khi bấm dịch, câu bạn nhập sẽ được gửi tới máy chủ của DeepL. Đừng dịch nội dung nhạy cảm nếu bạn không muốn gửi nó ra ngoài.
 
 ## Cập nhật từ VOICEVOX gốc
 
