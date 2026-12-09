@@ -9,8 +9,8 @@
         class="teacher-select"
         :modelValue="singingTeacherStyleId"
         :options="singingTeacherOptions"
-        label="歌い方"
-        placeholder="未設定"
+        :label="t('song.singingTeacher')"
+        :placeholder="t('common.notSet')"
         outlined
         dense
         hideBottomSpace
@@ -46,7 +46,7 @@
       <QInput
         type="number"
         :modelValue="track.volumeRangeAdjustment"
-        label="声量"
+        :label="t('song.volumeRange')"
         outlined
         dense
         hideBottomSpace
@@ -59,7 +59,7 @@
       <QInput
         type="number"
         :modelValue="track.keyRangeAdjustment"
-        label="音域"
+        :label="t('song.keyRange')"
         outlined
         dense
         hideBottomSpace
@@ -92,6 +92,7 @@ import {
   isSingingTeacherStyle,
 } from "@/store/utility";
 import type { StyleId, StyleInfo, TrackId } from "@/type/preload";
+import { t } from "@/i18n";
 
 defineOptions({
   name: "SingingSettingsPopover",

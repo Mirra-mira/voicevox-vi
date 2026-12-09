@@ -25,6 +25,7 @@ import {
   ticksToMeasuresBeats,
 } from "@/song/music";
 import { useRootMiscSetting } from "@/composables/useRootMiscSetting";
+import { t } from "@/i18n";
 
 const store = useStore();
 
@@ -92,7 +93,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
   return [
     {
       type: "button",
-      label: "分:秒",
+      label: t("song.minutesSeconds"),
       disabled: displayFormat.value === "MINUTES_SECONDS",
       onClick: async () => {
         contextMenu.value?.hide();
@@ -102,7 +103,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     },
     {
       type: "button",
-      label: "小節.拍",
+      label: t("song.measuresBeats"),
       disabled: displayFormat.value === "MEASURES_BEATS",
       onClick: async () => {
         contextMenu.value?.hide();

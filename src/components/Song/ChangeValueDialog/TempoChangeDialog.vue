@@ -1,8 +1,10 @@
 <template>
   <CommonDialog
     v-model="modelValue"
-    :title="props.mode === 'add' ? 'テンポの追加' : 'テンポの編集'"
-    name="テンポ"
+    :title="
+      props.mode === 'add' ? t('song.tempoAdd') : t('song.tempoEditTitle')
+    "
+    :name="t('song.tempo')"
     :mode="props.mode"
     @ok="() => $emit('ok', { tempoChange })"
     @hide="() => $emit('hide')"
@@ -13,7 +15,7 @@
       dense
       hideBottomSpace
       class="value-input"
-      aria-label="テンポ"
+      :aria-label="t('song.tempo')"
     />
   </CommonDialog>
 </template>
@@ -24,6 +26,7 @@ import { ref } from "vue";
 import CommonDialog from "./CommonDialog.vue";
 import type { Tempo } from "@/domain/project/type";
 import { cloneWithUnwrapProxy } from "@/helpers/cloneWithUnwrapProxy";
+import { t } from "@/i18n";
 
 const modelValue = defineModel<boolean>();
 const props = defineProps<{

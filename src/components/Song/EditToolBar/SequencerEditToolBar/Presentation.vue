@@ -2,8 +2,8 @@
   <EditToolBar>
     <template #start>
       <SongToggleGroup v-model="editTarget" class="edit-target" type="single">
-        <SongToggleGroupItem label="ノート" value="NOTE" />
-        <SongToggleGroupItem label="ピッチ" value="PITCH" />
+        <SongToggleGroupItem :label="t('song.note')" value="NOTE" />
+        <SongToggleGroupItem :label="t('song.pitch')" value="PITCH" />
       </SongToggleGroup>
     </template>
     <!-- TODO: ツール名の語彙（描画・削除など）を、ピッチ・ボリューム・音素タイミングで揃える -->
@@ -11,14 +11,14 @@
       <template v-if="editTarget === 'NOTE'">
         <SongIconButton
           icon="arrow_selector_tool"
-          label="選択優先"
+          :label="t('song.selectFirst')"
           size="small"
           :pressed="noteTool === 'SELECT_FIRST'"
           @click="noteTool = 'SELECT_FIRST'"
         />
         <SongIconButton
           icon="stylus"
-          label="編集優先"
+          :label="t('song.editFirst')"
           size="small"
           :pressed="noteTool === 'EDIT_FIRST'"
           @click="noteTool = 'EDIT_FIRST'"
@@ -27,14 +27,14 @@
       <template v-else-if="editTarget === 'PITCH'">
         <SongIconButton
           icon="stylus"
-          label="ピッチ編集"
+          :label="t('song.pitchEdit')"
           size="small"
           :pressed="pitchTool === 'DRAW'"
           @click="pitchTool = 'DRAW'"
         />
         <SongIconButton
           icon="ink_eraser"
-          label="ピッチ削除"
+          :label="t('song.pitchErase')"
           size="small"
           :pressed="pitchTool === 'ERASE'"
           @click="pitchTool = 'ERASE'"
@@ -43,7 +43,7 @@
     </template>
     <template #end>
       <div class="snap-type">
-        <SongSelect v-model="snapType" label="スナップ">
+        <SongSelect v-model="snapType" :label="t('song.snap')">
           <SongSelectItem
             v-for="option in snapTypeOptions"
             :key="option.value"
@@ -71,6 +71,7 @@ import type {
   PitchEditTool,
   SequencerEditTarget,
 } from "@/store/type";
+import { t } from "@/i18n";
 
 defineOptions({
   name: "SequencerEditToolBarPresentation",

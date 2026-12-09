@@ -15,7 +15,7 @@
         transitionShow=""
         transitionHide=""
       >
-        ボリューム描画
+        {{ t("song.volumeDraw") }}
       </QTooltip>
     </QBtn>
     <QBtn
@@ -33,7 +33,7 @@
         transitionShow=""
         transitionHide=""
       >
-        ボリューム削除
+        {{ t("song.volumeErase") }}
       </QTooltip>
     </QBtn>
   </div>
@@ -42,6 +42,7 @@
 <script setup lang="ts">
 import { QBtn, QTooltip } from "quasar";
 import type { VolumeEditTool } from "@/store/type";
+import { t } from "@/i18n";
 
 defineProps<{
   sequencerVolumeTool: VolumeEditTool;

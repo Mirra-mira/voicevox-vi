@@ -73,7 +73,7 @@
             'edit-pitch': editTarget === 'PITCH',
             [cursorClass]: true,
           }"
-          aria-label="シーケンサ"
+          :aria-label="t('song.sequencer')"
           @pointerdown="onPointerDown"
           @pointerenter="onPointerEnter"
           @pointerleave="onPointerLeave"
@@ -284,6 +284,7 @@ import type {
 } from "@/song/sequencerStateMachine/common";
 import { useAutoScrollOnEdge } from "@/composables/useAutoScrollOnEdge";
 import { assertNonNullable } from "@/type/utility";
+import { t } from "@/i18n";
 
 const { warn } = createLogger("ScoreSequencer");
 const store = useStore();
@@ -1078,7 +1079,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
       ? [
           {
             type: "button",
-            label: "選択優先ツール",
+            label: t("song.selectFirstTool"),
             onClick: () => {
               contextMenu.value?.hide();
               void store.actions.SET_SEQUENCER_NOTE_TOOL({
@@ -1089,7 +1090,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
           },
           {
             type: "button",
-            label: "編集優先ツール",
+            label: t("song.editFirstTool"),
             onClick: () => {
               contextMenu.value?.hide();
               void store.actions.SET_SEQUENCER_NOTE_TOOL({
@@ -1103,7 +1104,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
       : [
           {
             type: "button",
-            label: "ピッチ描画ツール",
+            label: t("song.pitchDrawTool"),
             onClick: () => {
               contextMenu.value?.hide();
               void store.actions.SET_SEQUENCER_PITCH_TOOL({
@@ -1114,7 +1115,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
           },
           {
             type: "button",
-            label: "ピッチ削除ツール",
+            label: t("song.pitchEraseTool"),
             onClick: () => {
               contextMenu.value?.hide();
               void store.actions.SET_SEQUENCER_PITCH_TOOL({
@@ -1128,7 +1129,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
   const baseMenuItems: ContextMenuItemData[] = [
     {
       type: "button",
-      label: "コピー",
+      label: t("common.copy"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.COPY_NOTES_TO_CLIPBOARD();
@@ -1138,7 +1139,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     },
     {
       type: "button",
-      label: "切り取り",
+      label: t("common.cut"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.COMMAND_CUT_NOTES_TO_CLIPBOARD();
@@ -1148,7 +1149,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     },
     {
       type: "button",
-      label: "貼り付け",
+      label: t("common.paste"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.COMMAND_PASTE_NOTES_FROM_CLIPBOARD();
@@ -1158,7 +1159,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     { type: "separator" },
     {
       type: "button",
-      label: "すべて選択",
+      label: t("common.selectAll"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.SELECT_ALL_NOTES_IN_TRACK({
@@ -1169,7 +1170,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     },
     {
       type: "button",
-      label: "選択解除",
+      label: t("hotkeyAction.deselect"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.DESELECT_ALL_NOTES();
@@ -1180,7 +1181,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     { type: "separator" },
     {
       type: "button",
-      label: "クオンタイズ",
+      label: t("song.quantize"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.COMMAND_QUANTIZE_SELECTED_NOTES();
@@ -1191,7 +1192,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     { type: "separator" },
     {
       type: "button",
-      label: "削除",
+      label: t("common.delete"),
       onClick: () => {
         contextMenu.value?.hide();
         void store.actions.COMMAND_REMOVE_SELECTED_NOTES();

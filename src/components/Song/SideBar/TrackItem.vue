@@ -13,19 +13,19 @@
         :menudata="[
           {
             type: 'button',
-            label: 'トラック追加',
+            label: t('song.addTrack'),
             onClick: addTrack,
             disableWhenUiLocked: true,
           },
           {
             type: 'button',
-            label: 'トラック複製',
+            label: t('song.duplicateTrack'),
             onClick: duplicateTrack,
             disableWhenUiLocked: true,
           },
           {
             type: 'button',
-            label: 'トラック削除',
+            label: t('song.deleteTrack'),
             onClick: deleteTrack,
             disabled: tracks.size === 1,
             disableWhenUiLocked: true,
@@ -105,7 +105,7 @@
             :disable="uiLocked || isThereSoloTrack"
             @click.stop="setTrackMute(!track.mute)"
           >
-            <QTooltip :delay="500">ミュート</QTooltip>
+            <QTooltip :delay="500">{{ t("song.mute") }}</QTooltip>
           </QBtn>
           <QBtn
             :color="track.solo ? 'primary' : 'default'"
@@ -121,7 +121,7 @@
             :disable="uiLocked"
             @click.stop="setTrackSolo(!track.solo)"
           >
-            <QTooltip :delay="500">ソロ</QTooltip>
+            <QTooltip :delay="500">{{ t("song.solo") }}</QTooltip>
           </QBtn>
         </div>
       </QItemSection>
@@ -174,6 +174,7 @@ import ContextMenu from "@/components/Menu/ContextMenu/Container.vue";
 import { useStore } from "@/store";
 import { shouldPlayTracks } from "@/song/domain";
 import type { CharacterInfo, StyleInfo, TrackId } from "@/type/preload";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   trackId: TrackId;
@@ -321,7 +322,7 @@ const deleteTrack = async () => {
 
 const singerName = computed(() => {
   const character = trackCharacter.value;
-  if (!character) return "（不明なキャラクター）";
+  if (!character) return t("song.unknownCharacter");
   return character.character.metas.speakerName;
 });
 </script>

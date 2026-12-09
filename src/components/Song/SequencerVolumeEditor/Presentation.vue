@@ -100,6 +100,7 @@ import type { VolumeEditorPreviewMode } from "@/song/volumeEditorStateMachine/co
 import type { VolumeEditTool } from "@/store/type";
 import { assertNonNullable, ExhaustiveError } from "@/type/utility";
 import { isOnCommandOrCtrlKeyDown } from "@/store/utility";
+import { t } from "@/i18n";
 
 defineOptions({
   name: "SequencerVolumeEditorPresentation",
@@ -452,7 +453,7 @@ const cursorClass = computed(() => {
 const contextMenuData = computed<ContextMenuItemData[]>(() => [
   {
     type: "button",
-    label: "ボリューム描画ツール",
+    label: t("song.volumeDrawTool"),
     onClick: () => {
       contextMenu.value?.hide();
       emit("update:tool", "DRAW");
@@ -461,7 +462,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => [
   },
   {
     type: "button",
-    label: "ボリューム削除ツール",
+    label: t("song.volumeEraseTool"),
     onClick: () => {
       contextMenu.value?.hide();
       emit("update:tool", "ERASE");

@@ -15,7 +15,7 @@
         transitionShow=""
         transitionHide=""
       >
-        音素タイミング編集
+        {{ t("song.phonemeTimingEdit") }}
       </QTooltip>
     </QBtn>
 
@@ -34,7 +34,7 @@
         transitionShow=""
         transitionHide=""
       >
-        ボリューム編集
+        {{ t("song.volumeEdit") }}
       </QTooltip>
     </QBtn>
   </QBtnGroup>
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import type { ParameterPanelEditTarget } from "@/store/type";
+import { t } from "@/i18n";
 
 defineProps<{
   editTarget: ParameterPanelEditTarget;

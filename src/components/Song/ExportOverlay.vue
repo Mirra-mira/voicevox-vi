@@ -5,15 +5,15 @@
       <div class="q-mt-xs">
         {{
           nowRendering
-            ? "レンダリング中・・・"
-            : `${exportingInfo.mediaName}を書き出し中・・・`
+            ? t("song.rendering")
+            : t("song.exporting", { media: mediaLabel })
         }}
       </div>
       <!-- NOTE: 書き出しのキャンセルはレンダリング中にのみ可能 -->
       <QBtn
         v-if="nowRendering"
         padding="xs md"
-        :label="`${exportingInfo.mediaName}の書き出しをキャンセル`"
+        :label="t('song.cancelExport', { media: mediaLabel })"
         class="q-mt-sm"
         outline
         @click="cancelExport"
@@ -26,6 +26,7 @@
 import { computed } from "vue";
 import { useStore } from "@/store";
 import { ExhaustiveError } from "@/type/utility";
+import { t } from "@/i18n";
 
 type ExportingInfo =
   | { nowExporting: false }
@@ -33,6 +34,14 @@ type ExportingInfo =
   | { nowExporting: true; mediaName: "labファイル" };
 
 const store = useStore();
+
+// Tên loại file đang xuất, đã dịch theo ngôn ngữ hiện tại
+const mediaLabel = computed(() => {
+  if (!exportingInfo.value.nowExporting) return "";
+  return exportingInfo.value.mediaName === "音声"
+    ? t("song.mediaAudio")
+    : t("song.mediaLab");
+});
 
 const nowRendering = computed(() => {
   return store.state.nowRendering;

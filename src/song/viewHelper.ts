@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { StyleInfo } from "@/type/preload";
 import { isMac } from "@/helpers/platform";
+import { t } from "@/i18n";
 
 const BASE_X_PER_QUARTER_NOTE = 120;
 const BASE_Y_PER_SEMITONE = 30;
@@ -111,11 +112,11 @@ export const getNumKeys = () => {
 export const getStyleDescription = (style: StyleInfo) => {
   const description: string[] = [];
   if (style.styleType === "talk" || style.styleType === "streaming_talk") {
-    description.push("トーク");
+    description.push(t("characterDialog.talk"));
   } else if (style.styleType === "frame_decode") {
-    description.push("ハミング");
+    description.push(t("song.humming"));
   } else if (style.styleType === "sing") {
-    description.push("ソング");
+    description.push(t("characterDialog.song"));
   } else {
     throw new Error("Unknown style type.");
   }

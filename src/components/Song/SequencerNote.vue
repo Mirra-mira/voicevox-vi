@@ -35,7 +35,7 @@
       transitionShow=""
       transitionHide=""
     >
-      ノートが重なっています
+      {{ t("song.noteOverlapping") }}
     </QTooltip>
     <QTooltip
       v-if="hasPhraseError"
@@ -45,7 +45,7 @@
       transitionShow=""
       transitionHide=""
     >
-      フレーズが生成できません。歌詞は日本語1文字までです。
+      {{ t("song.phraseError") }}
     </QTooltip>
   </div>
   <div
@@ -77,6 +77,7 @@ import {
   noteNumberToBaseY,
   type PreviewMode,
 } from "@/song/viewHelper";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   note: Note;
@@ -198,7 +199,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
   return [
     {
       type: "button",
-      label: "コピー",
+      label: t("common.copy"),
       disabled: props.nowPreviewing,
       onClick: async () => {
         contextMenu.value?.hide();
@@ -208,7 +209,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     },
     {
       type: "button",
-      label: "切り取り",
+      label: t("common.cut"),
       disabled: props.nowPreviewing,
       onClick: async () => {
         contextMenu.value?.hide();
@@ -219,7 +220,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     { type: "separator" },
     {
       type: "button",
-      label: "クオンタイズ",
+      label: t("song.quantize"),
       disabled: props.nowPreviewing || !props.isSelected,
       onClick: async () => {
         contextMenu.value?.hide();
@@ -230,7 +231,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => {
     { type: "separator" },
     {
       type: "button",
-      label: "削除",
+      label: t("common.delete"),
       disabled: props.nowPreviewing || !props.isSelected,
       onClick: async () => {
         contextMenu.value?.hide();

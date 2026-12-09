@@ -1,7 +1,7 @@
 <template>
   <div class="parameter-panel">
     <div class="tool-area">
-      パラメータ
+      {{ t("song.parameters") }}
       <!-- 仮のSwitcher -->
       <ParameterPanelEditTargetSwitcher :editTarget :changeEditTarget />
     </div>
@@ -37,6 +37,7 @@ import SequencerPhonemeTimingEditor from "./SequencerPhonemeTimingEditor.vue";
 import { useStore } from "@/store";
 import type { ParameterPanelEditTarget } from "@/store/type";
 import type { ViewportInfo } from "@/song/viewHelper";
+import { t } from "@/i18n";
 
 defineProps<{ viewportInfo: ViewportInfo }>();
 

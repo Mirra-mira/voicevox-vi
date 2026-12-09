@@ -26,7 +26,7 @@
         <QSpace />
         <QBtn
           unelevated
-          label="キャンセル"
+          :label="t('common.cancel')"
           color="surface"
           textColor="display"
           class="text-no-wrap text-bold q-mr-sm"
@@ -48,6 +48,7 @@
 <script setup lang="ts">
 import { useDialogPluginComponent } from "quasar";
 import { computed } from "vue";
+import { t } from "@/i18n";
 
 const { dialogRef, onDialogOK, onDialogCancel } = useDialogPluginComponent();
 
@@ -66,7 +67,7 @@ defineEmits({
 });
 
 const okText = computed(() =>
-  props.mode === "edit" ? "変更する" : "追加する",
+  props.mode === "edit" ? t("common.change") : t("common.addAction"),
 );
 
 const handleOk = () => {

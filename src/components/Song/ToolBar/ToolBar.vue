@@ -17,7 +17,7 @@
         hideBottomSpace
         outlined
         unelevated
-        label="テンポ"
+        :label="t('song.tempo')"
         class="song-tempo"
         padding="0"
         @change="setBpm"
@@ -26,7 +26,7 @@
         hideBottomSpace
         dense
         class="song-time-signature-field"
-        label="拍子"
+        :label="t('song.timeSignature')"
         stackLabel
         outlined
       >
@@ -144,6 +144,7 @@ import {
 } from "@/song/music";
 import { useHotkeyManager } from "@/plugins/hotkeyPlugin";
 import { UnreachableError } from "@/type/utility";
+import { t } from "@/i18n";
 
 const store = useStore();
 

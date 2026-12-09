@@ -23,13 +23,14 @@
         :thickness="0.3"
         size="xl"
       />
-      <div class="q-mt-md">生成中です...</div>
+      <div class="q-mt-md">{{ t("common.generating") }}</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from "vue";
+import { t } from "@/i18n";
 
 const props = defineProps<{
   /** -1で非表示、0で進捗不定、0より大きければ進捗率を表示する。 */

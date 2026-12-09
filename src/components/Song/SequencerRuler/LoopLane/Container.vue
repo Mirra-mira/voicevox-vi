@@ -35,6 +35,7 @@ import { useStore } from "@/store";
 import { useSequencerLayout } from "@/composables/useSequencerLayout";
 import { baseXToTick } from "@/song/viewHelper";
 import { getMeasureDuration, getNoteDuration } from "@/song/music";
+import { t } from "@/i18n";
 
 defineOptions({
   name: "LoopLaneContainer",
@@ -401,7 +402,7 @@ const handleContextMenu = (event: MouseEvent) => {
 const contextMenuData = computed<ContextMenuItemData[]>(() => [
   {
     type: "button",
-    label: isLoopEnabled.value ? "ループ無効" : "ループ有効",
+    label: isLoopEnabled.value ? t("song.loopDisable") : t("song.loopEnable"),
     onClick: () => {
       setLoopEnabled(!isLoopEnabled.value);
     },
@@ -410,7 +411,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => [
   },
   {
     type: "button",
-    label: "ループ範囲を作成",
+    label: t("song.loopCreate"),
     onClick: () => {
       addOneMeasureLoop(clickX.value);
     },
@@ -419,7 +420,7 @@ const contextMenuData = computed<ContextMenuItemData[]>(() => [
   },
   {
     type: "button",
-    label: "ループ範囲を削除",
+    label: t("song.loopDelete"),
     onClick: () => {
       clearLoopRange();
     },

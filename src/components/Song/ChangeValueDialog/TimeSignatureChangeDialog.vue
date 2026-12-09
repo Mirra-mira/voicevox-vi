@@ -1,8 +1,10 @@
 <template>
   <CommonDialog
     v-model="modelValue"
-    :title="props.mode === 'add' ? '拍子の追加' : '拍子の編集'"
-    name="拍子"
+    :title="
+      props.mode === 'add' ? t('song.timeSigAdd') : t('song.timeSigEditTitle')
+    "
+    :name="t('song.timeSignature')"
     :mode="props.mode"
     @ok="() => $emit('ok', { timeSignatureChange })"
     @hide="() => $emit('hide')"
@@ -16,7 +18,7 @@
       transitionShow="none"
       transitionHide="none"
       class="value-input"
-      aria-label="拍子の分子"
+      :aria-label="t('song.timeSigBeats')"
     />
     <div class="q-px-sm">/</div>
     <QSelect
@@ -30,7 +32,7 @@
       transitionShow="none"
       transitionHide="none"
       class="value-input"
-      aria-label="拍子の分母"
+      :aria-label="t('song.timeSigBeatType')"
     />
   </CommonDialog>
 </template>
@@ -41,6 +43,7 @@ import CommonDialog from "./CommonDialog.vue";
 import type { TimeSignature } from "@/domain/project/type";
 import { cloneWithUnwrapProxy } from "@/helpers/cloneWithUnwrapProxy";
 import { BEAT_TYPES } from "@/song/music";
+import { t } from "@/i18n";
 
 const modelValue = defineModel<boolean>();
 const props = defineProps<{

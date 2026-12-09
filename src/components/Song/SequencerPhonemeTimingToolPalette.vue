@@ -15,7 +15,7 @@
         transitionShow=""
         transitionHide=""
       >
-        移動
+        {{ t("song.move") }}
       </QTooltip>
     </QBtn>
     <QBtn
@@ -33,7 +33,7 @@
         transitionShow=""
         transitionHide=""
       >
-        削除
+        {{ t("common.delete") }}
       </QTooltip>
     </QBtn>
   </div>
@@ -41,6 +41,7 @@
 
 <script setup lang="ts">
 import type { PhonemeTimingEditTool } from "@/store/type";
+import { t } from "@/i18n";
 
 defineProps<{
   sequencerPhonemeTimingTool: PhonemeTimingEditTool;
