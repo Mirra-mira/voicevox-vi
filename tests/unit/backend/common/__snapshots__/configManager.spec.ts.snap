@@ -215,6 +215,7 @@ exports[`0.13.0からマイグレーションできる 1`] = `
     "items": {},
     "keys": [],
   },
+  "readingDisplayMode": "kana",
   "recentlyUsedProjects": [],
   "registeredEngineDirs": [],
   "savingSetting": {

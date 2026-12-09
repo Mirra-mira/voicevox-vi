@@ -55,3 +55,28 @@ export const moraPattern = new RegExp(
     ")",
   "g",
 );
+
+/**
+ * Chuyển một âm (mora) của engine sang romaji để hiển thị, ví dụ シ → "shi".
+ *
+ * Engine trả về sẵn phụ âm (consonant) và nguyên âm (vowel) dạng chữ Latin,
+ * nên chỉ cần ghép lại, chỉ có vài trường hợp đặc biệt:
+ * - Nguyên âm bị vô thanh hóa được engine viết HOA (ví dụ "U" trong デス) → đổi về chữ thường
+ * - ン có nguyên âm "N" → "n"
+ * - ッ có nguyên âm "cl" → lặp lại phụ âm đầu của âm kế tiếp (ッテ → "t" + "te"),
+ *   riêng trước "ch" thì dùng "t" (ッチ → "t" + "chi"), không có âm kế tiếp thì dùng "'"
+ *
+ * @param nextMora âm đứng ngay sau (chỉ dùng cho ッ)
+ */
+export const moraToRomaji = (
+  mora: { consonant?: string; vowel: string },
+  nextMora?: { consonant?: string },
+): string => {
+  const vowel = mora.vowel.toLowerCase();
+  if (vowel === "cl") {
+    const nextConsonant = nextMora?.consonant;
+    if (nextConsonant == undefined) return "'";
+    return nextConsonant === "ch" ? "t" : nextConsonant[0];
+  }
+  return (mora.consonant ?? "") + vowel;
+};

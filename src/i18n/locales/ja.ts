@@ -158,6 +158,11 @@ export const ja = {
     appearanceHeadline: "外観",
     languageTitle: "言語",
     languageDesc: "エディタの表示言語を選べます。",
+    readingDisplayTitle: "読みの表示",
+    readingDisplayDesc:
+      "詳細調整欄の読みをカナとローマ字のどちらで表示するかを選べます。",
+    readingDisplayKana: "カナ",
+    readingDisplayRomaji: "ローマ字",
     themeTitle: "テーマ",
     themeDesc: "エディタの色を選べます。",
     fontTitle: "フォント",

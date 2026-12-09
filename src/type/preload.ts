@@ -384,6 +384,7 @@ export const rootMiscSettingSchema = z.object({
   openedEditor: z.enum(["talk", "song"]).default("talk"),
   editorFont: z.enum(["default", "os"]).default("default"),
   language: z.enum(["ja", "vi"]).default("ja"), // ngôn ngữ hiển thị UI
+  readingDisplayMode: z.enum(["kana", "romaji"]).default("kana"), // cách hiển thị cách đọc trong khung chỉnh chi tiết
   showTextLineNumber: z.boolean().default(false),
   showAddAudioItemButton: z.boolean().default(true),
   splitTextWhenPaste: z

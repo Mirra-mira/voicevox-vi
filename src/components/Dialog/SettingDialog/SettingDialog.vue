@@ -322,6 +322,24 @@
                   ]"
                   @update:modelValue="changeLanguage($event as LanguageType)"
                 />
+                <!-- Hiển thị cách đọc (khung Trọng âm/Ngữ điệu/Độ dài) bằng kana hay romaji -->
+                <ButtonToggleCell
+                  :title="t('settings.readingDisplayTitle')"
+                  :description="t('settings.readingDisplayDesc')"
+                  :modelValue="readingDisplayMode"
+                  :options="[
+                    { label: t('settings.readingDisplayKana'), value: 'kana' },
+                    {
+                      label: t('settings.readingDisplayRomaji'),
+                      value: 'romaji',
+                    },
+                  ]"
+                  @update:modelValue="
+                    changeReadingDisplayMode(
+                      $event as RootMiscSettingType['readingDisplayMode'],
+                    )
+                  "
+                />
                 <ButtonToggleCell
                   v-model="currentThemeNameComputed"
                   :title="t('settings.themeTitle')"
@@ -694,6 +712,10 @@ const availableThemeNameComputed = computed(() => {
 
 const [editorFont, changeEditorFont] = useRootMiscSetting(store, "editorFont");
 const [language, changeLanguage] = useRootMiscSetting(store, "language");
+const [readingDisplayMode, changeReadingDisplayMode] = useRootMiscSetting(
+  store,
+  "readingDisplayMode",
+);
 
 const [streamingMode, changeStreamingMode] = useRootMiscSetting(
   store,

@@ -219,6 +219,7 @@ import { t } from "@/i18n";
 import type { AudioKey, MoraDataType } from "@/type/preload";
 import type { Mora } from "@/openapi/models/Mora";
 import type { AccentPhrase } from "@/openapi";
+import { moraToRomaji } from "@/domain/japanese";
 
 const props = defineProps<{
   audioKey: AudioKey;
@@ -364,8 +365,15 @@ const isEditableMora = (vowel: string, moraIndex: number) => {
   return false;
 };
 
+// Chữ hiển thị của một âm: kana (ワ) hoặc romaji (wa) tùy cài đặt "Hiển thị cách đọc"
+const getMoraDisplayText = (mora: Mora, moraIndex: number) => {
+  if (store.state.readingDisplayMode === "kana") return mora.text;
+  return moraToRomaji(mora, props.accentPhrase.moras[moraIndex + 1]);
+};
+
 const getHoveredText = (mora: Mora, moraIndex: number) => {
-  if (props.selectedDetail != "length") return mora.text;
+  if (props.selectedDetail != "length")
+    return getMoraDisplayText(mora, moraIndex);
   if (moraIndex === hoveredMoraIndex.value) {
     if (lengthHoveredPhonemeType.value == "vowel") {
       return mora.vowel.toUpperCase();
@@ -373,7 +381,7 @@ const getHoveredText = (mora: Mora, moraIndex: number) => {
       return mora.consonant?.toUpperCase();
     }
   } else {
-    return mora.text;
+    return getMoraDisplayText(mora, moraIndex);
   }
 };
 
