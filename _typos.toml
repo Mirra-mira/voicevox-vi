@@ -18,6 +18,7 @@ commitish = "commitish" # softprops/action-gh-releaseのオプションの１つ
 GAM = "GAM" # VuexのGetter・Action・Mutationの略
 thay = "thay" # Từ tiếng Việt (thay = thay thế) trong bản dịch / ghi chú
 tham = "tham" # Từ tiếng Việt (tham = tham số, tham khảo)
+vai = "vai" # Từ tiếng Việt (vai trò = vai trò)
 
 [files]
 ignore-hidden = false

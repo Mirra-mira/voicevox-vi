@@ -158,10 +158,12 @@ corepack pnpm test:unit
 ## Tài liệu của VOICEVOX gốc
 
 - [Bản dịch tiếng Việt của README gốc](../docs/README.vi.md): hướng dẫn phát triển, test, build… do nhóm VOICEVOX viết.
+- [Hướng dẫn đóng góp cho VOICEVOX gốc (bản dịch)](./CONTRIBUTING.md) — bản gốc: [CONTRIBUTING.md](../CONTRIBUTING.md)
 - [README gốc (tiếng Nhật)](../README.md)
 
 ## Giấy phép và điều khoản
 
 - Mã nguồn: giữ nguyên giấy phép của VOICEVOX gốc, [LGPL v3](../LGPL_LICENSE) (xem thêm [LICENSE](../LICENSE)).
+  Bản dịch tham khảo (không có giá trị pháp lý): [LICENSE.vi.md](../docs/LICENSE.vi.md), [LGPL_LICENSE.vi.md](../docs/LGPL_LICENSE.vi.md).
 - **Giọng nhân vật**: mỗi nhân vật có điều khoản sử dụng riêng. Khi dùng âm thanh tạo ra (đăng video, v.v.) thường phải ghi tên dạng `VOICEVOX:<tên nhân vật>`.
   Hãy đọc điều khoản của từng nhân vật trong app (`Trợ giúp` → `Điều khoản thư viện giọng`) hoặc trên [trang chính thức](https://voicevox.hiroshiba.jp/).
