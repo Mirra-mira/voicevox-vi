@@ -3,7 +3,7 @@ import type {
   EnginePackageCurrentInfo,
   EnginePackageLatestInfo,
 } from "@/domain/enginePackage";
-import type { EngineId } from "@/type/preload";
+import type { EngineId, LanguageType } from "@/type/preload";
 import type { RuntimeTarget } from "@/domain/defaultEngine/latestDefaultEngine";
 
 /**
@@ -38,6 +38,11 @@ export type WelcomeIpcIHData = {
   GET_CURRENT_THEME: {
     args: [];
     return: string;
+  };
+  // Ngôn ngữ giao diện hiện tại (lưu trong config)
+  GET_CURRENT_LANGUAGE: {
+    args: [];
+    return: LanguageType;
   };
   ON_DISPLAY_READY: {
     args: [];

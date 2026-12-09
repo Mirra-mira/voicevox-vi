@@ -7,7 +7,7 @@
     class="engine-loading"
   >
     <QSpinner color="primary" size="2.5rem" :thickness="5" />
-    <div class="loading-text">読み込み中...</div>
+    <div class="loading-text">{{ t("common.loading") }}</div>
   </div>
   <template v-else-if="allEngineState.type === 'loaded'">
     <EngineCard
@@ -21,6 +21,7 @@
 <script setup lang="ts">
 import { useStore } from "../store";
 import EngineCard from "./EngineCard.vue";
+import { t } from "@/i18n";
 
 const store = useStore();
 const { allEngineState } = store;

@@ -7,19 +7,23 @@
           v-if="engineState.currentInfo.status === 'installed'"
           class="status-pill"
         >
-          バージョン {{ engineState.currentInfo.installedVersion }}
+          {{
+            t("common.version", {
+              version: engineState.currentInfo.installedVersion,
+            })
+          }}
         </span>
         <span class="status-pill">
           {{
             engineState.currentInfo.status === "notInstalled"
-              ? "未インストール"
-              : "インストール済み"
+              ? t("welcome.notInstalled")
+              : t("welcome.installed")
           }}
         </span>
       </div>
     </div>
     <div v-if="cardState.type === 'loading'" class="engine-meta">
-      （読み込み中）
+      {{ t("welcome.loadingParen") }}
     </div>
     <div
       v-if="cardState.type === 'fetched' && cardState.status === 'idle'"
@@ -32,7 +36,11 @@
       class="engine-progress"
     >
       <div class="engine-progress-label">
-        {{ cardState.status === "download" ? "ダウンロード" : "インストール" }}
+        {{
+          cardState.status === "download"
+            ? t("welcome.download")
+            : t("welcome.install")
+        }}
       </div>
       <div class="engine-progress-bar">
         <div
@@ -54,18 +62,18 @@
     />
     <div v-if="cardState.type !== 'loading'" class="engine-actions">
       <div v-if="cardState.type === 'fetchError'" class="engine-fetch-error">
-        最新情報の取得に失敗しました。
+        {{ t("welcome.fetchLatestFailed") }}
       </div>
       <div class="engine-action-buttons">
         <BaseButton
           v-if="cardState.type === 'fetchError'"
-          label="エラー詳細"
+          :label="t('welcome.errorDetail')"
           variant="default"
           @click="showErrorDetailDialog(cardState.error)"
         />
         <BaseButton
           v-if="cardState.type === 'fetchError'"
-          label="再試行"
+          :label="t('welcome.retry')"
           variant="default"
           @click="store.fetchEngineLatestInfo(props.engineId)"
         />
@@ -99,6 +107,7 @@ import type {
   EnginePackageLatestInfo,
 } from "@/domain/enginePackage";
 import { showErrorDialog } from "@/components/Dialog/Dialog";
+import { t } from "@/i18n";
 
 type InstallationButton = {
   label: string;
@@ -192,45 +201,47 @@ function createInstallationCardDisplay(
   if (currentInfo.status === "notInstalled") {
     return {
       installationButton: {
-        label: `インストール（${humanReadableSize}）`,
+        label: t("welcome.installButton", { size: humanReadableSize }),
         variant: "primary",
         disabled: isBusy,
       },
-      latestInfoMessage: `最新バージョン ${latestVersion} をインストールしてください。`,
+      latestInfoMessage: t("welcome.latestInstall", { version: latestVersion }),
     };
   }
   if (semver.lt(currentInfo.installedVersion, latestVersion)) {
     return {
       installationButton: {
-        label: `アップデート（${humanReadableSize}）`,
+        label: t("welcome.updateButton", { size: humanReadableSize }),
         variant: "primary",
         disabled: isBusy,
       },
-      latestInfoMessage: `最新バージョン ${latestVersion} にアップデートできます。`,
+      latestInfoMessage: t("welcome.latestUpdate", { version: latestVersion }),
     };
   }
   if (hasJustCompletedInstallation) {
     return {
       installationButton: {
-        label: "インストール済み",
+        label: t("welcome.installed"),
         variant: "default",
         disabled: true,
       },
-      latestInfoMessage: `最新バージョン ${latestVersion} がインストール済みです。`,
+      latestInfoMessage: t("welcome.latestInstalled", {
+        version: latestVersion,
+      }),
     };
   }
   return {
     installationButton: {
-      label: `再インストール（${humanReadableSize}）`,
+      label: t("welcome.reinstallButton", { size: humanReadableSize }),
       variant: "default",
       disabled: isBusy,
     },
-    latestInfoMessage: `最新バージョン ${latestVersion} がインストール済みです。`,
+    latestInfoMessage: t("welcome.latestInstalled", { version: latestVersion }),
   };
 }
 
 function showErrorDetailDialog(error: unknown) {
-  void showErrorDialog("最新情報の取得に失敗しました", error);
+  void showErrorDialog(t("welcome.fetchLatestFailedTitle"), error);
 }
 
 const handleRuntimeTargetChange = (value: RuntimeTarget) => {

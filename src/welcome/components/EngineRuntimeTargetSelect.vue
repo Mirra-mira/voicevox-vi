@@ -1,6 +1,6 @@
 <template>
   <fieldset class="engine-runtime-target-select">
-    <legend>インストールするエンジン</legend>
+    <legend>{{ t("welcome.targetLegend") }}</legend>
     <div class="options">
       <label
         v-for="targetInfo in availableRuntimeTargets"
@@ -45,6 +45,7 @@
 import type { RuntimeTarget } from "@/domain/defaultEngine/latestDefaultEngine";
 import type { EnginePackageLatestInfo } from "@/domain/enginePackage";
 import type { EngineId } from "@/type/preload";
+import { t } from "@/i18n";
 
 defineProps<{
   engineId: EngineId;

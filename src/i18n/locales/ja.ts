@@ -869,6 +869,37 @@ export const ja = {
     increase: "{label}を増やす",
     humming: "ハミング",
   },
+
+  // ===== Màn hình Welcome (thiết lập engine) =====
+  welcome: {
+    intro1:
+      "VOICEVOXエディタを使用するには、音声合成エンジンのインストールが必要です。",
+    intro2: "以下のエンジン一覧から、インストールまたは更新を行ってください。",
+    notInstalled: "未インストール",
+    installed: "インストール済み",
+    loadingParen: "（読み込み中）",
+    download: "ダウンロード",
+    install: "インストール",
+    fetchLatestFailed: "最新情報の取得に失敗しました。",
+    fetchLatestFailedTitle: "最新情報の取得に失敗しました",
+    errorDetail: "エラー詳細",
+    retry: "再試行",
+    installButton: "インストール（{size}）",
+    updateButton: "アップデート（{size}）",
+    reinstallButton: "再インストール（{size}）",
+    latestInstall: "最新バージョン {version} をインストールしてください。",
+    latestUpdate: "最新バージョン {version} にアップデートできます。",
+    latestInstalled: "最新バージョン {version} がインストール済みです。",
+    targetLegend: "インストールするエンジン",
+    title: "エンジンのセットアップ",
+    launchEditor: "エディタを起動",
+    minimize: "最小化",
+    maximize: "最大化",
+    reasonLoading: "エンジンの情報を読み込み中です。",
+    reasonInstalling: "エンジンをインストール中です。",
+    reasonNotInstalled: "エンジンがインストールされていません。",
+    installFailed: "エンジンのインストールに失敗しました",
+  },
 };
 
 export type MessageSchema = typeof ja;

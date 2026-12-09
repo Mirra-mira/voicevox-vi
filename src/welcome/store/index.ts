@@ -12,6 +12,7 @@ import { isWindows } from "@/helpers/platform";
 import type { EngineId } from "@/type/preload";
 import { assertNonNullable, UnreachableError } from "@/type/utility";
 import { showErrorDialog } from "@/components/Dialog/Dialog";
+import { setLanguage, t } from "@/i18n";
 
 type LatestInfoState =
   | { type: "loading" }
@@ -62,7 +63,7 @@ function createWelcomeStore() {
       allEngineState.value.type === "uninitialized" ||
       allEngineState.value.type === "loading"
     ) {
-      return { enabled: false, reason: "エンジンの情報を読み込み中です。" };
+      return { enabled: false, reason: t("welcome.reasonLoading") };
     }
     const allEngineStateLoaded = allEngineState.value;
     if (
@@ -74,7 +75,7 @@ function createWelcomeStore() {
         );
       })
     ) {
-      return { enabled: false, reason: "エンジンをインストール中です。" };
+      return { enabled: false, reason: t("welcome.reasonInstalling") };
     }
     if (
       allEngineStateLoaded.engineIds.every((engineId) => {
@@ -85,7 +86,7 @@ function createWelcomeStore() {
     ) {
       return {
         enabled: false,
-        reason: "エンジンがインストールされていません。",
+        reason: t("welcome.reasonNotInstalled"),
       };
     }
     return { enabled: true };
@@ -244,7 +245,7 @@ function createWelcomeStore() {
         `Engine package ${engineId} installation failed`,
         error,
       );
-      await showErrorDialog("エンジンのインストールに失敗しました", error);
+      await showErrorDialog(t("welcome.installFailed"), error);
       return "failed";
     } finally {
       setEngineProgress(engineId, { type: "idle" });
@@ -315,7 +316,11 @@ function createWelcomeStore() {
         setEngineProgress(engineId, { progress, type });
       },
     });
-    void applyThemeFromConfig().then(() => {
+    // Áp dụng theme và ngôn ngữ trước khi hiện cửa sổ để tránh nháy giao diện
+    void Promise.all([
+      applyThemeFromConfig(),
+      window.welcomeBackend.getCurrentLanguage().then(setLanguage),
+    ]).then(() => {
       void window.welcomeBackend.displayReady();
     });
 

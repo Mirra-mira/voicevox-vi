@@ -10,8 +10,8 @@
             <BaseScrollArea>
               <div class="inner">
                 <BaseDocumentView class="welcome-intro">
-                  VOICEVOXエディタを使用するには、音声合成エンジンのインストールが必要です。
-                  以下のエンジン一覧から、インストールまたは更新を行ってください。
+                  {{ t("welcome.intro1") }}
+                  {{ t("welcome.intro2") }}
                 </BaseDocumentView>
 
                 <EngineList />
@@ -34,6 +34,7 @@ import EngineList from "./EngineList.vue";
 import ErrorBoundary from "@/components/ErrorBoundary.vue";
 import BaseScrollArea from "@/components/Base/BaseScrollArea.vue";
 import BaseDocumentView from "@/components/Base/BaseDocumentView.vue";
+import { t } from "@/i18n";
 
 const store = provideWelcomeStore();
 

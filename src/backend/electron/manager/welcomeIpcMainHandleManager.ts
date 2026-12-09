@@ -78,6 +78,9 @@ class WelcomeIpcMainHandleManager {
       GET_CURRENT_THEME: async () => {
         return configManager.get("currentTheme");
       },
+      GET_CURRENT_LANGUAGE: async () => {
+        return configManager.get("language");
+      },
       ON_DISPLAY_READY: () => {
         getWelcomeWindowManager().show();
       },

@@ -3,7 +3,7 @@ import type {
   EnginePackageCurrentInfo,
   EnginePackageLatestInfo,
 } from "@/domain/enginePackage";
-import type { EngineId } from "@/type/preload";
+import type { EngineId, LanguageType } from "@/type/preload";
 import type { RuntimeTarget } from "@/domain/defaultEngine/latestDefaultEngine";
 
 export interface WelcomeSandbox {
@@ -23,6 +23,7 @@ export interface WelcomeSandbox {
   ): Promise<EnginePackageLatestInfo>;
   launchMainWindow(): Promise<void>;
   getCurrentTheme(): Promise<string>;
+  getCurrentLanguage(): Promise<LanguageType>;
   displayReady(): Promise<void>;
   registerIpcHandler(listeners: {
     updateEngineDownloadProgress?: (obj: {
